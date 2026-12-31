@@ -1,10 +1,11 @@
 // Die Figur bleibt nirgends stecken: nicht im Rand einer Bank, eines Busses oder einer Hauswand und nicht unter einem Dach am Hang.
 import {lauf,wahr,gleich} from './helfer.mjs';
+// Geprüft wird nur die Bewegung. Tausende Bilder ohne Pause stauen sich sonst in der Grafik und halten die nächste Seite auf.
 const WERKZEUG=`(()=>{
  const taste=(art,code)=>window.dispatchEvent(new KeyboardEvent(art,{code,key:code,bubbles:true}));
  const setze=(x,z,y)=>{flight=null;p.x=x;p.z=z;p.y=y;p.vx=p.vy=p.vz=0;p.action=null;p.ground=true;p.onRoof37=false;tracking=false};
  window.koerper={taste,setze,fest:()=>blocked(p.x,p.z,p.y),lage:()=>[p.x,p.z,p.y]};
- start(0);roam=true;job=null;wait=0;trafficOn=false
+ start(0);roam=true;job=null;wait=0;trafficOn=false;gl.render=()=>{}
 })()`;
 const buehne=async b=>{const s=await b.seite({breite:240,hoehe:136});await s.evaluate(code=>pruef(code),WERKZEUG);return s};
 // Gemessene Stellen im Kollisionsrand: x, z, Höhe.
@@ -38,7 +39,6 @@ await lauf('Koerper',{
    for(const g of gates)for(let k=-6;k<=6;k+=.75)for(let d=.2;d<7;d+=.75){
     const x=g.x+g.dx*d-g.dz*k,z=g.z+g.dz*d+g.dx*k,boden=ground(x,z),hoch=roof37(x,z)-boden;
     if(hoch>.05&&hoch<.33&&sampleAt(x,z)>=8)flach.push([x,z,boden])}
-   pruef('gl').render=()=>{};
    let tief=0,gebaut=0;for(const [x,z,y] of flach.filter((o,i)=>i%Math.ceil(flach.length/60)===0)){setze(x,z,y);for(let i=0;i<3;i++)takt(16.7);if(fest())continue;gebaut++;tief=Math.max(tief,pruef('roof37(p.x,p.z)-p.y'))}
    return {stellen:flach.length,gebaut,tief}});
   wahr(r.gebaut>=10,'zu wenige Dächer am Hang gefunden: '+r.gebaut+' von '+r.stellen);
@@ -48,7 +48,7 @@ await lauf('Koerper',{
  async zufallslauf(b){
   const s=await buehne(b),r=await s.evaluate(()=>{
    const {taste,fest,lage}=window.koerper;let K=31337;const zu=()=>((K=Math.imul(1664525,K)+1013904223>>>0)/4294967296);
-   const T=['KeyW','KeyW','KeyW','KeyA','KeyS','KeyD','ShiftLeft','Space','Space','KeyE','KeyV','KeyV','Comma','Period'],an=new Set(),fund=[];pruef('gl').render=()=>{};
+   const T=['KeyW','KeyW','KeyW','KeyA','KeyS','KeyD','ShiftLeft','Space','Space','KeyE','KeyV','KeyV','Comma','Period'],an=new Set(),fund=[];
    const zuFuss=()=>pruef("mode==='game'&&!flight&&!p.action&&!work28&&!ride30");let bilder=0;
    for(let n=0;n<70;n++){
     const g=Math.floor(zu()*pruef('gates37.length'));pruef(`(()=>{const g=gates37[${g}];flight=null;p.x=g.x-g.dx*2;p.z=g.z-g.dz*2;p.y=ground(p.x,p.z);p.vx=p.vy=p.vz=0;p.action=null;p.ground=true;p.onRoof37=false})()`);
