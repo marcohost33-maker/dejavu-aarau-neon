@@ -1,0 +1,110 @@
+<h1 align="center">DÉJÀ VU · Aarau Neon</h1>
+
+<p align="center"><b><a href="DEJA_VU_Aarau_Neon_R41_1.html">⬇ HTML herunterladen</a></b> &nbsp;·&nbsp; Version R41.1 · Vorschau</p>
+<p align="center"><sub>Eine Datei · läuft offline · ohne Konto · sendet keine Daten</sub></p>
+
+<p align="center"><img src="docs/titel.webp" alt="Startmenü: Déjà Vu mit blauer Cap und Sprühdose am Bahnhofplatz, links die Auswahl Parcours, Rabenflug, Farbauftrag und Zeitlauf" width="860"></p>
+
+Abend in Aarau, die Dächer leuchten. Du bist **Déjà Vu**, Writer mit blauer Cap. Am Bahnhof kletterst du an der Fassade hoch, nimmst auf dem Dach Anlauf und springst über die Gasse. Oben zählt der saubere Absprung, unten die Zeit.
+
+## Loslegen
+
+1. Lade die [Spieldatei](DEJA_VU_Aarau_Neon_R41_1.html) herunter (auf GitHub oben rechts: *Download raw file*) und öffne sie im Browser. Sie braucht **WebGL 2**.
+2. Tippe auf **Parcours starten** für die 15 Stationen am Bahnhof oder auf **Dachlauf → Dachlinien** für die Strecken über die Dächer.
+3. Für den Anfang passt **Gleiswind · Mit Hilfe**. Halte **V** oder **Klettern**, bis «Dachkante» erscheint, und zieh dich mit **Sprung** hoch. Der Pfeil oben zeigt den Weg zum ersten Kreis.
+
+<p align="center"><img src="docs/klettern.webp" alt="Aufstieg an der Fassade: die Figur klettert zwischen türkisen Linien, die Anzeige nennt 11 Meter bis zum Dach" width="860"></p>
+
+## Sechs Dachlinien
+
+| Linie | Sprünge | Längster Sprung | Darauf kommt es an |
+|---|---:|---:|---|
+| Giebelkette | 2 | 8,99 m | zwei Lücken und der Weg dazwischen |
+| Hoflinie | 3 | 7,30 m | beim kurzen Mittelsprung Tempo herausnehmen |
+| Gleiswind | 2 | 9,29 m | lange Fassade beim Bahnhof, dann ein Richtungswechsel |
+| Uferband | 5 | 9,47 m | schmales Dach nahe der Aare, im Rhythmus bleiben |
+| Lichtsteg | 1 | 10,27 m | das Ziel liegt 2,75 m tiefer |
+| Giebelgrat | 5 | 8,68 m | drei Lücken und eine Kehre vor dem Abstieg |
+
+<p align="center"><img src="docs/dachlauf.webp" alt="Dachsprung auf der Linie Gleiswind: gelber Ring mit Kreuz markiert die Landung" width="860"></p>
+
+**Mit Hilfe** richtet das Spiel dich aus und gibt das Tempo vor. **Frei** machst du beides selbst. Im **Dachzeitlauf** läuft die Uhr ab der ersten Bewegung bis zum Boden, und ein Echo deiner Bestzeit läuft auf Wunsch mit. Die Weiten sind Abstände im Spiel, alle 18 Sprünge stehen unter [Dachlinien](pruefung/DACHLINIEN.md).
+
+<p align="center"><img src="docs/zeitlauf-ergebnis.webp" alt="Ergebnis im Ziel: 14,15 Sekunden mit Dauer und Gesamtzeit je Abschnitt" width="860"></p>
+
+## Was es sonst noch gibt
+
+- **Rabenflug** über die Stadt mit Landung, wo du willst
+- **Farbauftrag** und eigene **Skizzen**: im Atelier zeichnen, an die Wand sprühen, als Datei sichern
+- **Mitfahren** im Bus 07 und im IR Aare
+- Smartphone mit vier eigenen Musikstücken: Nachtschicht, Betonpuls, Aaregold und Blaulicht
+- **Aareplay ↗** öffnet die klassische Stadt R25 aus derselben Datei
+
+<p align="center"><img src="docs/stadt-bei-nacht.webp" alt="Bahnhofplatz mit Uhr, Bus und Passanten im Abendlicht" width="860"></p>
+
+## Steuerung
+
+| | Tastatur | Controller | Telefon |
+|---|---|---|---|
+| Laufen, sprinten | WASD oder Pfeile, Shift | linker Stick, RT | linker Stick, Aussenring |
+| Umsehen | Maus ziehen | rechter Stick | rechter Stick |
+| Springen, Salto | Leertaste, zweimal | A | Sprung, zweimal |
+| Klettern | V | LT | Klettern |
+| Tief, loslassen | C | B | Tief |
+| Blick zum Ziel | F | rechten Stick drücken | Kompass antippen |
+| Neustart, Kontrollpunkt | R | Y | Pause |
+| Sprühen, Skizzenbuch | E, T | X, RB | Tasten im Spiel |
+| Ausweichen, Drehung in der Luft | Q | LB | |
+| Rabenflug | B | Ansicht | Pause → Rabenflug |
+| Karte, Radio, Pause | M, J, P oder Escape | Menü: Pause | Tasten im Spiel |
+
+<p align="center"><img src="docs/handy.webp" alt="Hochformat auf dem Telefon mit zwei Sticks und den Tasten Sprung, Klettern, Tief und Leise" width="300"></p>
+
+## Spielstände
+
+Alles bleibt in deinem Browser. Er kann die Daten löschen, besonders bei lokal geöffneten Dateien. Sichere deshalb unter **Spielstand** eine Datei. Die Dachzeiten haben eine eigene Sicherung: **Dachzeitlauf → Dachzeiten sichern oder laden**.
+
+## Stand und Grenzen
+
+Dies ist eine Vorschau.
+
+- Geprüft wird automatisch in Chromium ohne echte Grafikkarte. **Auf echten Telefonen, Laptops und mit echten Controllern ist das Spiel noch nicht abgenommen.** Zur Bildrate auf deinem Gerät sagen wir deshalb nichts. Unter *Optionen → Bildzeiten messen* misst du sie selbst.
+- Firefox und Safari sind für diese Version nicht geprüft.
+- **Das Spiel ist keine Anleitung für echte Dächer.** Gebäude und Gelände beruhen auf Geodaten, Routen, Hindernisse und Figuren sind erfunden. Klettere nicht auf fremde Gebäude. Ein Sturz ist lebensgefährlich, an Bahnanlagen auch der Strom.
+
+Was sich geändert hat, steht im [CHANGELOG](CHANGELOG.md).
+
+## Echtheit prüfen
+
+Die Prüfsumme steht in [SHA256SUMS.txt](SHA256SUMS.txt).
+
+```sh
+sha256sum --check SHA256SUMS.txt                                   # Linux, Git Bash
+```
+
+```powershell
+Get-FileHash DEJA_VU_Aarau_Neon_R41_1.html -Algorithm SHA256       # Windows
+```
+
+## Aufbau des Repositorys
+
+| Ordner oder Datei | Inhalt |
+|---|---|
+| `DEJA_VU_Aarau_Neon_R41_1.html` | das fertige Spiel |
+| `app/` | Icons, Name und Versionsnummer |
+| `tests/` | Browsertests der fertigen Spieldatei |
+| `tools/pruefen.mjs` | prüft Sicherheitsrichtlinie, Netzadressen, Version, Prüfsumme und private Daten |
+| `pruefung/` | Messwerte der Dachlinien |
+
+```sh
+node tools/pruefen.mjs
+npm ci --ignore-scripts && npx playwright install --only-shell chromium && npm run test:browser
+```
+
+Einzelne Quelldateien, Musikbausteine und Bauwerkzeuge sind nicht veröffentlicht.
+
+## Rechte
+
+Copyright © 2026 Coworker Research / Coworkerz. **Alle Rechte vorbehalten. Das ist keine Open-Source-Software.** Herunterladen und privat spielen ist erlaubt, alles andere nur mit schriftlicher Zustimmung. Das gilt auch für Code, Musik, Bilder, Figuren und Namen sowie für das Training von KI-Systemen. Massgebend ist [LICENSE.md](LICENSE.md).
+
+Geodaten © swisstopo, bearbeitet. Musik, Spielfigur und Graffiti sind eigene Produktionen oder Werke von Kollegen, deren Verwendung für DÉJÀ VU Aarau Neon abgeklärt ist. Du darfst sie nicht aus dem Spiel lösen und verwenden, siehe [NOTICE.md](NOTICE.md). three.js (MIT) und Barlow Condensed (OFL) behalten ihre eigenen Lizenzen, siehe [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).

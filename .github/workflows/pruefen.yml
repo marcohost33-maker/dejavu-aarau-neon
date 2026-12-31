@@ -1,0 +1,59 @@
+name: Prüfen
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+# Bewusst ohne concurrency: bricht ein neuer Push den alten Lauf ab, meldet der Sammeljob dort einen Fehler, den es nicht gab.
+jobs:
+  datei:
+    name: Spieldatei, Texte, Prüfsumme
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+      - run: |
+          node tools/pruefen.mjs
+          sha256sum --check --strict SHA256SUMS.txt
+  browser:
+    name: Spiel in Chromium
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+      - run: |
+          npm ci --ignore-scripts
+          npx playwright install --only-shell chromium
+      - name: Rauchtest
+        run: node --test --test-concurrency=1 --test-timeout=180000 tests/browser.test.mjs
+      - name: Spieltests
+        run: |
+          export NEON_HTML="$(ls "$PWD"/DEJA_VU_Aarau_Neon_R*.html)"
+          for t in tests/spiel/*.test.mjs; do echo "== $t"; node "$t"; done
+  # Ein einziger Name für den Schutz von main. always() statt !cancelled(): ein übersprungener Lauf gälte sonst als bestanden.
+  ergebnis:
+    name: Alles geprüft
+    if: always()
+    needs: [datei, browser]
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions: {}
+    steps:
+      - name: Alle Läufe grün
+        env:
+          LAEUFE: ${{ toJSON(needs) }}
+        run: |
+          jq -r 'to_entries[] | "\(.key): \(.value.result)"' <<< "$LAEUFE"
+          schlecht=$(jq -r 'to_entries | map(select(.value.result != "success") | "\(.key) \(.value.result)") | join(", ")' <<< "$LAEUFE")
+          if [ -n "$schlecht" ]; then echo "::error::Nicht bestanden: $schlecht (cancelled = abgebrochen, kein Testfehler)"; exit 1; fi

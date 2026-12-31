@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="DÉJÀ VU Aarau Neon">
+<!-- Quelle aller App-Symbole. Sprung von Giebel zu Giebel, das rosa Echo ist das Déjà-vu. Maskierte Fassung: Gruppe szene auf 79 % um die Mitte verkleinert. -->
+<defs>
+<linearGradient id="nacht" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#140836"/><stop offset=".55" stop-color="#3b1070"/><stop offset="1" stop-color="#8a1c80"/></linearGradient>
+<linearGradient id="mond" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a35c4"/><stop offset="1" stop-color="#a0248f"/></linearGradient>
+<linearGradient id="eis" gradientUnits="userSpaceOnUse" x1="330" y1="70" x2="180" y2="360"><stop offset="0" stop-color="#d6fffb"/><stop offset=".45" stop-color="#70fff3"/><stop offset="1" stop-color="#1fe0f5"/></linearGradient>
+<filter id="glut" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="13"/></filter>
+<filter id="rand" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur in="SourceAlpha" stdDeviation="8"/><feComponentTransfer result="a"><feFuncA type="linear" slope="14" intercept="-.9"/></feComponentTransfer><feFlood flood-color="#160838"/><feComposite in2="a" operator="in"/></filter>
+<filter id="weich" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="6"/><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 16 -7.5"/></filter>
+<g id="figur" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M298 184L238 268" stroke-width="62"/>
+<path d="M240 274L332 270" stroke-width="50"/><path d="M332 270L392 328" stroke-width="38"/><path d="M392 328L424 316" stroke-width="30"/>
+<path d="M238 274L166 312" stroke-width="48"/><path d="M166 312L84 318" stroke-width="36"/><path d="M84 318L68 342" stroke-width="30"/>
+<path d="M304 178L374 204L430 144" stroke-width="34"/>
+<path d="M292 176L222 172L178 222" stroke-width="34"/>
+<path d="M338 112h.01" stroke-width="82"/></g>
+<g id="kappe" stroke-linecap="round" stroke-linejoin="round"><path d="M297 119A42 42 0 0 1 379 103Z" stroke-width="4"/><path d="M302 116L262 127" stroke-width="17"/></g>
+</defs>
+<rect id="grund" width="512" height="512" fill="url(#nacht)"/>
+<g id="szene">
+<circle cx="270" cy="216" r="184" fill="url(#mond)"/>
+<g stroke-linecap="round" stroke-linejoin="round">
+<path d="M-200 700V555L80 388L214 468V700ZM298 700V468L432 388L712 555V700Z" fill="#120726" stroke="#ff9d00" stroke-width="34" filter="url(#glut)"/>
+<path d="M-200 700V555L80 388L214 468V700ZM298 700V468L432 388L712 555V700Z" fill="#120726" stroke="#ffe437" stroke-width="22"/>
+</g>
+<use href="#figur" stroke="#ff2d8d" opacity=".8" filter="url(#glut)" transform="translate(-40 12)"/>
+<use href="#figur" stroke="#ff3d96" filter="url(#weich)" transform="translate(-40 12)"/><use href="#kappe" fill="#ff3d96" stroke="#ff3d96" transform="translate(-40 12)"/>
+<g filter="url(#rand)"><use href="#figur" stroke="#000"/><use href="#kappe" stroke="#000"/></g>
+<use href="#figur" stroke="url(#eis)" filter="url(#weich)"/>
+<path d="M296 126L381 109" stroke="#160838" stroke-width="12"/><use href="#kappe" fill="#ffe437" stroke="#ffe437"/>
+</g>
+</svg>
