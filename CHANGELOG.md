@@ -8,7 +8,9 @@ Die Form folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Die neu
 
 - Titel, Dateiname und Startmenü nennen R41.1. Der Titel heisst jetzt «Déjà Vu Aarau Neon» statt «Déjà Vu Aareplay».
 - Das Titelbild zeigt das neue Logo «AARAU NEON». Die klassische Stadt behält ihr eigenes.
-- Hinweise stehen unten über der Aktionszeile und verdecken nicht mehr die Bildmitte.
+- Nasser Boden mit Neonlicht, Räume hinter den Scheiben, weiche Schattenkanten und ein gemeinsamer Dunst für Stadt und Bäume.
+- Hinweise stehen unten über der Aktionszeile, auf Telefonen im Hochformat oben unter der Anzeige. Sie verdecken nicht mehr die Bildmitte.
+- Wer beim Klettern zu früh springt, erfährt, dass der Sprung erst an der Dachkante wirkt.
 - Fenster haben eine feste Leiste mit einem Knopf zum Schliessen. Er bleibt auch auf kleinen Telefonen sichtbar.
 - Die Hinweise zum Speichern passen dazu, ob das Spiel als Datei oder über eine Webadresse läuft.
 - Die Spieldatei trägt den Urheberhinweis und eine Beschreibung im Kopf. Die Info in der klassischen Stadt verweist auf die Bedingungen dieses Repositorys und nennt Musik und Geodaten.
@@ -21,6 +23,7 @@ Die Form folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Die neu
 
 ### Schneller
 
+- Verdeckte Teile der Stadt werden seltener gezeichnet, und die Bildgrösse springt an der Leistungsgrenze nicht mehr hin und her.
 - Die Anzeige schreibt nur noch, wenn sich etwas geändert hat, und feste Teile der Stadt werden nicht mehr in jedem Bild neu berechnet.
 - Die Kartendaten werden beim Start schneller entpackt.
 - Das Spiel beginnt nach der halben Datei. Die Musik lädt im Hintergrund nach.
