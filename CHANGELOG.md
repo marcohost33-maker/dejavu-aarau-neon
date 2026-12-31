@@ -21,6 +21,7 @@ Die Form folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Die neu
 - Vom Bahnhofplatz aus fehlten die Gleise und Tunnelportale neben dem Bahnhof.
 - Hausecken, Rasenkanten und Strassenlinien flackerten in der Ferne, besonders vom Dach und im Flug.
 - Fuhr ein Bus oder Auto durch die Kamera, füllte seine Farbe das ganze Bild.
+- An Hauskanten und Bäumen sassen einzelne schwarze Punkte. Sie kamen von einer Division durch null bei hauchdünnen Dreiecken.
 
 ### Schneller
 
@@ -29,7 +30,7 @@ Die Form folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Die neu
 ### Entwicklung
 
 - Die Spieldatei wird jetzt auch in echtem Firefox und in WebKit geprüft (`tests/andere.test.mjs`).
-- Neue Tests vergleichen das Bild an festen Stellen mit und ohne Auslassen von Teilen, suchen Flackern in der Ferne und tippen auf dem Telefon jede Funktion an.
+- Neue Tests vergleichen das Bild an festen Stellen mit und ohne Auslassen von Teilen, suchen Flackern in der Ferne und ungültige Rechenwerte und tippen auf dem Telefon jede Funktion an.
 
 ## R41.1 · 2026-12-31 · Erste Ausgabe in diesem Repository
 

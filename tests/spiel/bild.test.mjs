@@ -1,4 +1,5 @@
-// Das Bild zeigt überall, was da ist: nichts Sichtbares wird ausgelassen, nichts flackert in der Ferne, kein Fahrzeug füllt die Linse.
+// Das Bild zeigt überall, was da ist: nichts Sichtbares wird ausgelassen, nichts flackert in der Ferne, kein Fahrzeug füllt die Linse,
+// und kein ungültiger Rechenwert macht schwarze Punkte.
 // Feste Zufallsfolge, damit jeder Lauf dieselben Stellen prüft.
 import {lauf,wahr} from './helfer.mjs';
 const WERKZEUG=`(()=>{
@@ -56,6 +57,22 @@ await lauf('Bild',{
   const mitte=l=>l[l.length>>1];
   for(const [k,l] of Object.entries(r))wahr(mitte(l)<=7,'unsichere Bildpunkte '+k+' im Mittel '+mitte(l));
   return 'Mitte Dach '+mitte(r.dach)+', Flug '+mitte(r.flug)
+ },
+ async keine_schwarzen_punkte(b){
+  // Ein ungültiger Rechenwert kommt als Schwarz an. Hier malt ihn jeder Shader grün. Die Blicke hatten in R41.1 je mehrere davon.
+  const s=await buehne(b),r=await s.evaluate(()=>{
+   const orte=[[1027.4,476.56,47.23,3.54,.38],[882.28,607.17,null,3.2,.41],[1142.13,879.48,46.84,4.67,.62],[836.79,443.09,37.3,3.47,.56],[779.31,683.95,39.01,.99,.25],[889.48,407.54,null,3.69,.27],[698.92,511.74,null,1.81,.54],[284.44,524.5,21.58,5.98,.39],[768.87,712.79,44.76,.9,.47],[800.78,762.6,53.77,3.37,.32]];
+   const bilder=()=>orte.map(([x,z,y,az,pi])=>{bild.gehe(x,z,y??undefined,az,pi);return bild.px()}),vorher=bilder(),arten=new Set();
+   pruef('sky').traverse(o=>{for(const m of [].concat(o.material||[]))arten.add(m)});
+   const alle=bedingung=>{for(const m of arten){const mal=t=>t.slice(0,t.lastIndexOf('}'))+';if('+bedingung+')gl_FragColor=vec4(0.,1.,0.,1.);}';
+     const vor=m.vor43??=m.isShaderMaterial?m.fragmentShader:m.onBeforeCompile,key=m.key43??=m.customProgramCacheKey();
+     if(m.isShaderMaterial)m.fragmentShader=mal(vor);else{m.onBeforeCompile=function(q,g){vor.call(this,q,g);q.fragmentShader=mal(q.fragmentShader)};m.customProgramCacheKey=()=>bedingung+key}
+     m.needsUpdate=true}},
+    gruen=l=>l.map((a,i)=>{let n=0;for(let j=0;j<a.length;j+=4)n+=a[j+1]-vorher[i][j+1]>40;return n});
+   const c='gl_FragColor.';alle('!('+['r','g','b'].map(k=>'abs('+c+k+')<1e6').join('&&')+')');const n=gruen(bilder());
+   // Gegenprobe: dieselbe Färbung, wenn sie immer greift.
+   alle('gl_FragCoord.x<9.');return {n,probe:gruen(bilder()),arten:arten.size}});
+  wahr(Math.min(...r.probe)>500,'Gegenprobe der Färbung '+r.probe);wahr(r.n.every(n=>!n),'ungültige Rechenwerte '+r.n);return r.n.length+' Blicke, '+r.arten+' Materialien'
  },
  async bus_in_der_linse(b){
   const s=await buehne(b),r=await s.evaluate(()=>{
