@@ -1,7 +1,7 @@
 // Das Bild zeigt überall, was da ist: nichts Sichtbares wird ausgelassen, nichts flackert in der Ferne, kein Fahrzeug füllt die Linse,
 // und kein ungültiger Rechenwert macht schwarze Punkte.
 // Feste Zufallsfolge, damit jeder Lauf dieselben Stellen prüft.
-import {lauf,wahr} from './helfer.mjs';
+import {lauf,wahr,gleich} from './helfer.mjs';
 const WERKZEUG=`(()=>{
  let k=4242;const z0=()=>((k=Math.imul(1664525,k)+1013904223>>>0)/4294967296);
  const px=()=>{const g=gl.getContext(),a=new Uint8Array(canvas3.width*canvas3.height*4);gl.render(sky,cam);g.readPixels(0,0,canvas3.width,canvas3.height,g.RGBA,g.UNSIGNED_BYTE,a);return a};
@@ -86,5 +86,21 @@ await lauf('Bild',{
    }return {weg:'kein Fahrzeug gefunden'}});
   wahr(r.weg,'Bus an der Linse ausgelassen');wahr(r.mit>r.ohne*2,'Gegenprobe mit Bus '+r.mit.toFixed(2)+' gegen '+r.ohne.toFixed(2));wahr(r.zurueck,'Bus wieder da');
   return 'gleichfarbig '+(100*r.ohne).toFixed(0)+' statt '+(100*r.mit).toFixed(0)+' %'
+ },
+ async nach_kontextverlust_dasselbe(b){
+  // Das Betriebssystem darf die Grafik jederzeit wegnehmen. Danach muss alles wieder da sein, auch gebackenes Licht und Himmel.
+  const s=await buehne(b),r=await s.evaluate(async()=>{
+   const orte=[],auf=n=>new Promise(ok=>pruef('canvas3').addEventListener(n,()=>setTimeout(ok,0),{once:true}));
+   for(const art of ['platz','insel','dach','flug']){bild.stelle(art);orte.push(pruef('({x:p.x,z:p.z,y:p.y,dach:p.onRoof37,yaw,pitch,flug:flight})'))}
+   const zeige=o=>{window.ort=o;pruef(`(()=>{const o=window.ort;if(o.flug){flight=o.flug;yaw=o.yaw;pitch=o.pitch;tracking=false;render(0)}else bild.gehe(o.x,o.z,o.dach?o.y:undefined,o.yaw,o.pitch)})()`);return bild.px()};
+   const vor=orte.map(zeige),nochmals=orte.map(zeige),g=pruef('gl.getContext()'),ext=g.getExtension('WEBGL_lose_context');
+   let w=auf('webglcontextlost');ext.loseContext();await w;const weg=g.isContextLost(),vorher=pruef('mode');w=auf('webglcontextrestored');ext.restoreContext();await w;
+   const nach=orte.map(zeige);
+   // Auch die Spielschleife selbst muss wieder zeichnen, nicht nur dieser Test.
+   let gezeichnet=0;const R=pruef('gl'),echt=R.render;R.render=function(...a){gezeichnet++;return echt.apply(this,a)};pruef('resume()');for(let i=0;i<4;i++)takt();R.render=echt;
+   return {weg,vorher,gezeichnet,ruhig:orte.map((o,i)=>bild.anders(vor[i],nochmals[i])),nach:orte.map((o,i)=>bild.anders(vor[i],nach[i])),probe:bild.anders(vor[0],vor[1])}});
+  wahr(r.weg,'Kontext war nicht weg');wahr(r.probe>10000,'Gegenprobe zwei Orte '+r.probe);wahr(schlimm(r.ruhig)<20,'schon ohne Verlust anders '+schlimm(r.ruhig));
+  gleich(r.vorher,'pause','Spielzustand ohne Bild');wahr(r.gezeichnet>0,'Das Spiel zeichnet nach der Rückkehr nicht weiter');
+  wahr(schlimm(r.nach)<20,'nach der Rückkehr anders '+schlimm(r.nach)+' Bildpunkte');return r.nach.length+' Orte, höchstens '+schlimm(r.nach)+' Bildpunkte anders'
  }
 });
