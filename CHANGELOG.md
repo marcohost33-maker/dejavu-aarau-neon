@@ -2,6 +2,19 @@
 
 Die Form folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Die neuste Version steht zuoberst.
 
+## R41.3 · 2026-12-31 · Déjà Vu bleibt nirgends mehr stecken
+
+### Behoben
+
+- Wer von einer Bank, einem Busdach oder einer Hauskante rutschte, konnte daneben festsitzen. Laufen half dann in keine Richtung, nur Klettern mit **V** oder Zurücksetzen mit **R**. Jetzt gleitet Déjà Vu an den nächsten freien Platz.
+- Am Hang liegen einzelne Dächer auf Strassenhöhe. Dort lief Déjà Vu bis zu den Knien im Dach und konnte im Haus stecken bleiben. Diese Dächer tragen jetzt.
+
+### Geprüft
+
+- Dauerlauf im Zeitraffer: Nach 64 Spielminuten wächst der Speicher nicht mehr.
+- Nimmt das System die Grafik weg und gibt sie zurück, ist das Bild danach Punkt für Punkt gleich.
+- 16'500 zufällige Bedienschritte durch Menüs, Karte, Radio, Sprühen, Flug und Mitfahren ergaben keinen Skriptfehler.
+
 ## R41.2 · 2026-12-31 · Ruhiges Bild und Umsehen ohne Maus
 
 ### Neu

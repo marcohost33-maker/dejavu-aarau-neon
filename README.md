@@ -1,6 +1,6 @@
 <h1 align="center">DÉJÀ VU · Aarau Neon</h1>
 
-<p align="center"><b><a href="DEJA_VU_Aarau_Neon_R41_2.html">⬇ HTML herunterladen</a></b> &nbsp;·&nbsp; Version R41.2 · Vorschau</p>
+<p align="center"><b><a href="DEJA_VU_Aarau_Neon_R41_3.html">⬇ HTML herunterladen</a></b> &nbsp;·&nbsp; Version R41.3 · Vorschau</p>
 <p align="center"><sub>Eine Datei · läuft offline · ohne Konto · sendet keine Daten</sub></p>
 
 <p align="center"><img src="docs/titel.webp" alt="Startmenü: Déjà Vu mit blauer Cap und Sprühdose am Bahnhofplatz, links die Auswahl Parcours, Rabenflug, Farbauftrag und Zeitlauf" width="860"></p>
@@ -9,7 +9,7 @@ Abend in Aarau, die Dächer leuchten. Du bist **Déjà Vu**, Writer mit blauer C
 
 ## Loslegen
 
-1. Lade die [Spieldatei](DEJA_VU_Aarau_Neon_R41_2.html) herunter (auf GitHub oben rechts: *Download raw file*) und öffne sie im Browser. Sie braucht **WebGL 2**.
+1. Lade die [Spieldatei](DEJA_VU_Aarau_Neon_R41_3.html) herunter (auf GitHub oben rechts: *Download raw file*) und öffne sie im Browser. Sie braucht **WebGL 2**.
 2. Tippe auf **Parcours starten** für die 15 Stationen am Bahnhof oder auf **Dachlauf → Dachlinien** für die Strecken über die Dächer.
 3. Für den Anfang passt **Gleiswind · Mit Hilfe**. Halte **V** oder **Klettern**, bis «Dachkante» erscheint, und zieh dich mit **Sprung** hoch. Der Pfeil oben zeigt den Weg zum ersten Kreis.
 
@@ -87,14 +87,14 @@ sha256sum --check SHA256SUMS.txt                                   # Linux, Git 
 ```
 
 ```powershell
-Get-FileHash DEJA_VU_Aarau_Neon_R41_2.html -Algorithm SHA256       # Windows
+Get-FileHash DEJA_VU_Aarau_Neon_R41_3.html -Algorithm SHA256       # Windows
 ```
 
 ## Aufbau des Repositorys
 
 | Ordner oder Datei | Inhalt |
 |---|---|
-| `DEJA_VU_Aarau_Neon_R41_2.html` | das fertige Spiel |
+| `DEJA_VU_Aarau_Neon_R41_3.html` | das fertige Spiel |
 | `app/` | Icons, Name und Versionsnummer |
 | `tests/` | Browsertests der fertigen Spieldatei |
 | `tools/pruefen.mjs` | prüft Sicherheitsrichtlinie, Netzadressen, Version, Prüfsumme und private Daten |
