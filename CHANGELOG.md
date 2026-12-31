@@ -2,6 +2,35 @@
 
 Die Form folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Die neuste Version steht zuoberst.
 
+## R41.2 · 2026-12-31 · Ruhiges Bild und Umsehen ohne Maus
+
+### Neu
+
+- Umsehen geht mit Tasten: Komma und Punkt drehen die Kamera, Bild auf und Bild ab neigen sie. Zu Fuss und im Flug.
+
+### Geändert
+
+- Auf dem Telefon im Hochformat steht die Aktionszeile zwischen den Daumen über **Sprung**. Vorher verdeckte sie die Bahnhofsuhr.
+- Leute und Autos in der Ferne wachsen aus dem Dunst heraus oder verschwinden darin, statt aufzutauchen.
+- Die Fusszeile im Startmenü nennt nur noch die Geodaten. Die alte Angabe «Aarau Real R10» sah aus wie eine Version des Spiels.
+- Die Tabelle zur Steuerung nennt jetzt für jede Funktion den Weg auf Tastatur, Controller und Telefon.
+
+### Behoben
+
+- Ferne Häuser und Hügel verschwanden vor dem Himmel, obwohl man sie noch sehen konnte. Der Dunst nimmt jetzt überall die Farbe des Himmels dahinter an.
+- Vom Bahnhofplatz aus fehlten die Gleise und Tunnelportale neben dem Bahnhof.
+- Hausecken, Rasenkanten und Strassenlinien flackerten in der Ferne, besonders vom Dach und im Flug.
+- Fuhr ein Bus oder Auto durch die Kamera, füllte seine Farbe das ganze Bild.
+
+### Schneller
+
+- Der nasse Boden holt seine Karten gleichzeitig statt nacheinander. Der Rechenaufwand auf Intel-Grafik sinkt laut Übersetzer leicht, auf einem echten Gerät gemessen ist das nicht.
+
+### Entwicklung
+
+- Die Spieldatei wird jetzt auch in echtem Firefox und in WebKit geprüft (`tests/andere.test.mjs`).
+- Neue Tests vergleichen das Bild an festen Stellen mit und ohne Auslassen von Teilen, suchen Flackern in der Ferne und tippen auf dem Telefon jede Funktion an.
+
 ## R41.1 · 2026-12-31 · Erste Ausgabe in diesem Repository
 
 ### Geändert

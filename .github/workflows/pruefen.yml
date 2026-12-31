@@ -41,11 +41,32 @@ jobs:
         run: |
           export NEON_HTML="$(ls "$PWD"/DEJA_VU_Aarau_Neon_R*.html)"
           for t in tests/spiel/*.test.mjs; do echo "== $t"; node "$t"; done
+  andere:
+    name: Spiel in Firefox und WebKit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+      # Firefox und geckodriver bringt der Läufer mit. WebKitGTK steht dem Motor von Safari am nächsten, was auf Linux läuft.
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends webkit2gtk-driver libwebkit2gtk-4.1-0 xvfb xauth
+          firefox --version && geckodriver --version | head -1
+      - name: Firefox
+        run: NEON_BROWSER=firefox xvfb-run -a node --test --test-timeout=240000 tests/andere.test.mjs
+      - name: WebKit
+        if: ${{ !cancelled() }}
+        run: NEON_BROWSER=webkit xvfb-run -a node --test --test-timeout=240000 tests/andere.test.mjs
   # Ein einziger Name für den Schutz von main. always() statt !cancelled(): ein übersprungener Lauf gälte sonst als bestanden.
   ergebnis:
     name: Alles geprüft
     if: always()
-    needs: [datei, browser]
+    needs: [datei, browser, andere]
     runs-on: ubuntu-latest
     timeout-minutes: 2
     permissions: {}

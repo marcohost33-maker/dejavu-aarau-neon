@@ -1,6 +1,6 @@
 <h1 align="center">DÉJÀ VU · Aarau Neon</h1>
 
-<p align="center"><b><a href="DEJA_VU_Aarau_Neon_R41_1.html">⬇ HTML herunterladen</a></b> &nbsp;·&nbsp; Version R41.1 · Vorschau</p>
+<p align="center"><b><a href="DEJA_VU_Aarau_Neon_R41_2.html">⬇ HTML herunterladen</a></b> &nbsp;·&nbsp; Version R41.2 · Vorschau</p>
 <p align="center"><sub>Eine Datei · läuft offline · ohne Konto · sendet keine Daten</sub></p>
 
 <p align="center"><img src="docs/titel.webp" alt="Startmenü: Déjà Vu mit blauer Cap und Sprühdose am Bahnhofplatz, links die Auswahl Parcours, Rabenflug, Farbauftrag und Zeitlauf" width="860"></p>
@@ -9,7 +9,7 @@ Abend in Aarau, die Dächer leuchten. Du bist **Déjà Vu**, Writer mit blauer C
 
 ## Loslegen
 
-1. Lade die [Spieldatei](DEJA_VU_Aarau_Neon_R41_1.html) herunter (auf GitHub oben rechts: *Download raw file*) und öffne sie im Browser. Sie braucht **WebGL 2**.
+1. Lade die [Spieldatei](DEJA_VU_Aarau_Neon_R41_2.html) herunter (auf GitHub oben rechts: *Download raw file*) und öffne sie im Browser. Sie braucht **WebGL 2**.
 2. Tippe auf **Parcours starten** für die 15 Stationen am Bahnhof oder auf **Dachlauf → Dachlinien** für die Strecken über die Dächer.
 3. Für den Anfang passt **Gleiswind · Mit Hilfe**. Halte **V** oder **Klettern**, bis «Dachkante» erscheint, und zieh dich mit **Sprung** hoch. Der Pfeil oben zeigt den Weg zum ersten Kreis.
 
@@ -47,15 +47,19 @@ Abend in Aarau, die Dächer leuchten. Du bist **Déjà Vu**, Writer mit blauer C
 | | Tastatur | Controller | Telefon |
 |---|---|---|---|
 | Laufen, sprinten | WASD oder Pfeile, Shift | linker Stick, RT | linker Stick, Aussenring |
-| Umsehen | Maus ziehen | rechter Stick | rechter Stick |
+| Umsehen | Maus ziehen, oder Komma und Punkt, Bild auf und Bild ab | rechter Stick | rechter Stick |
 | Springen, Salto | Leertaste, zweimal | A | Sprung, zweimal |
 | Klettern | V | LT | Klettern |
 | Tief, loslassen | C | B | Tief |
 | Blick zum Ziel | F | rechten Stick drücken | Kompass antippen |
 | Neustart, Kontrollpunkt | R | Y | Pause |
-| Sprühen, Skizzenbuch | E, T | X, RB | Tasten im Spiel |
-| Ausweichen, Drehung in der Luft | Q | LB | |
-| Rabenflug | B | Ansicht | Pause → Rabenflug |
+| Sprühen, Skizzenbuch | E, T | X, RB | Spray, Stift |
+| Sticker | K | X → Sticker | Spray → Sticker |
+| Ausweichen, Drehung in der Luft | Q | LB | Schritt |
+| Leute ansprechen, einsteigen | G | Steuerkreuz | Aktion, Einsteigen |
+| Mitfahren | H | Pause → Karte → Mitfahren | Karte → Mitfahren |
+| Rabenflug | B | Ansicht | Flug |
+| Im Flug steigen, sinken, landen | E, Q, L | A, B, Pause → Hier landen | +, −, Hier landen |
 | Karte, Radio, Pause | M, J, P oder Escape | Menü: Pause | Tasten im Spiel |
 
 <p align="center"><img src="docs/handy.webp" alt="Hochformat auf dem Telefon mit zwei Sticks und den Tasten Sprung, Klettern, Tief und Leise" width="300"></p>
@@ -68,8 +72,8 @@ Alles bleibt in deinem Browser. Er kann die Daten löschen, besonders bei lokal 
 
 Dies ist eine Vorschau.
 
-- Geprüft wird automatisch in Chromium ohne echte Grafikkarte. **Auf echten Telefonen, Laptops und mit echten Controllern ist das Spiel noch nicht abgenommen.** Zur Bildrate auf deinem Gerät sagen wir deshalb nichts. Unter *Optionen → Bildzeiten messen* misst du sie selbst.
-- Firefox und Safari sind für diese Version nicht geprüft.
+- Geprüft wird automatisch in Chromium, Firefox und WebKit, dem Motor von Safari, jeweils ohne echte Grafikkarte. In Firefox und WebKit prüfen wir Start, Bild, Laufen, Umsehen, Pause und gespeicherte Einstellungen, in Chromium deutlich mehr. **Auf echten Telefonen, Laptops und mit echten Controllern ist das Spiel noch nicht abgenommen.** Zur Bildrate auf deinem Gerät sagen wir deshalb nichts. Unter *Optionen → Bildzeiten messen* misst du sie selbst.
+- WebKit unter Linux ist nicht Safari auf dem iPhone. Dort können Grafik, Ton und Fingerbedienung abweichen.
 - **Das Spiel ist keine Anleitung für echte Dächer.** Gebäude und Gelände beruhen auf Geodaten, Routen, Hindernisse und Figuren sind erfunden. Klettere nicht auf fremde Gebäude. Ein Sturz ist lebensgefährlich, an Bahnanlagen auch der Strom.
 
 Was sich geändert hat, steht im [CHANGELOG](CHANGELOG.md).
@@ -83,14 +87,14 @@ sha256sum --check SHA256SUMS.txt                                   # Linux, Git 
 ```
 
 ```powershell
-Get-FileHash DEJA_VU_Aarau_Neon_R41_1.html -Algorithm SHA256       # Windows
+Get-FileHash DEJA_VU_Aarau_Neon_R41_2.html -Algorithm SHA256       # Windows
 ```
 
 ## Aufbau des Repositorys
 
 | Ordner oder Datei | Inhalt |
 |---|---|
-| `DEJA_VU_Aarau_Neon_R41_1.html` | das fertige Spiel |
+| `DEJA_VU_Aarau_Neon_R41_2.html` | das fertige Spiel |
 | `app/` | Icons, Name und Versionsnummer |
 | `tests/` | Browsertests der fertigen Spieldatei |
 | `tools/pruefen.mjs` | prüft Sicherheitsrichtlinie, Netzadressen, Version, Prüfsumme und private Daten |
