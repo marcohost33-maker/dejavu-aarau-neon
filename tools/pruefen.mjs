@@ -8,8 +8,8 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 export const WURZEL = fileURLToPath(new URL('..', import.meta.url));
 export const PROJEKT = 'https://github.com/marcohost33-maker/dejavu-aarau-neon';
-// Adressen, die in der Spieldatei nur als Text vorkommen: Projekt, zwei aus den Lizenzen, XML-Namensraum in three.js.
-const TEXTADRESSEN = [PROJEKT, 'http://scripts.sil.org/OFL', 'https://github.com/jpt/barlow', 'http://www.w3.org/1999/xhtml'];
+// Adressen, die in der Spieldatei nur als Text vorkommen: Projekt, zwei aus den Lizenzen, XML-Namensräume in three.js und in den Symbolen des Klettermenüs.
+const TEXTADRESSEN = [PROJEKT, 'http://scripts.sil.org/OFL', 'https://github.com/jpt/barlow', 'http://www.w3.org/1999/xhtml', 'http://www.w3.org/2000/svg'];
 // Ohne diese Dateien ist der Stand unvollständig. Die ersten drei nennen die Fassung.
 const BEGLEITER = ['README.md', 'CHANGELOG.md', 'index.html', 'LICENSE.md', 'NOTICE.md', 'SECURITY.md', 'CONTRIBUTING.md', 'THIRD_PARTY_LICENSES.md'];
 const hash = (roh, form) => createHash('sha256').update(roh).digest(form);
@@ -17,12 +17,12 @@ const lies = (ordner, name) => (existsSync(join(ordner, name)) ? readFileSync(jo
 const spiele = ordner => (existsSync(ordner) ? readdirSync(ordner) : []).filter(n => /^DEJA_VU_.*\.html$/.test(n)).sort();
 const geruest = html => html.replace(/(<(script|style)\b[^>]*>)[\s\S]*?<\/\2>/g, '$1');
 
-/** 41.1.0 ergibt R41.1 und 41.1.2 ergibt R41.1.2. */
+/** 41.1.0 ergibt R41.1, 41.1.2 ergibt R41.1.2 und 59.0.0 ergibt R59. */
 export function fassung(ordner = WURZEL) {
   let version;
   try { version = JSON.parse(lies(ordner, 'app/app.json')).version; } catch { return null; }
   const t = /^([1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.exec(version ?? '');
-  return t && `R${t[1]}.${t[2]}${t[3] === '0' ? '' : '.' + t[3]}`;
+  return t && `R${t.slice(1).join('.').replace(/(\.0){1,2}$/, '')}`;
 }
 
 export function richtlinie(html) {

@@ -1,6 +1,6 @@
 <h1 align="center">DÉJÀ VU · Aarau Neon</h1>
 
-<p align="center"><b><a href="DEJA_VU_Aarau_Neon_R41_3.html">⬇ HTML herunterladen</a></b> &nbsp;·&nbsp; Version R41.3 · Vorschau</p>
+<p align="center"><b><a href="DEJA_VU_Aarau_Neon_R59.html">⬇ HTML herunterladen</a></b> &nbsp;·&nbsp; Version R59 · Vorschau</p>
 <p align="center"><sub>Eine Datei · läuft offline · ohne Konto · sendet keine Daten</sub></p>
 
 <p align="center"><img src="docs/titel.webp" alt="Startmenü: Déjà Vu mit blauer Cap und Sprühdose am Bahnhofplatz, links die Auswahl Parcours, Rabenflug, Farbauftrag und Zeitlauf" width="860"></p>
@@ -9,11 +9,24 @@ Abend in Aarau, die Dächer leuchten. Du bist **Déjà Vu**, Writer mit blauer C
 
 ## Loslegen
 
-1. Lade die [Spieldatei](DEJA_VU_Aarau_Neon_R41_3.html) herunter (auf GitHub oben rechts: *Download raw file*) und öffne sie im Browser. Sie braucht **WebGL 2**.
-2. Tippe auf **Parcours starten** für die 15 Stationen am Bahnhof oder auf **Dachlauf → Dachlinien** für die Strecken über die Dächer.
-3. Für den Anfang passt **Gleiswind · Mit Hilfe**. Halte **V** oder **Klettern**, bis «Dachkante» erscheint, und zieh dich mit **Sprung** hoch. Der Pfeil oben zeigt den Weg zum ersten Kreis.
+1. Lade die [Spieldatei](DEJA_VU_Aarau_Neon_R59.html) herunter (auf GitHub oben rechts: *Download raw file*) und öffne sie im Browser. Sie braucht **WebGL 2**.
+2. Tippe auf **Parcours starten** für die 15 Stationen am Bahnhof oder auf **Klettern & Dächer** für Kantenschule, Dachlinien und Training.
+3. Für den Anfang passt die **Kantenschule** mit sechs kurzen Übungen. Danach die Dachlinie **Gleiswind · Mit Hilfe**. Halte **V** oder **Klettern**, bis «Dachkante» erscheint, und zieh dich mit **Sprung** hoch. Der Pfeil oben zeigt den Weg zum ersten Kreis.
 
 <p align="center"><img src="docs/klettern.webp" alt="Aufstieg an der Fassade: die Figur klettert zwischen türkisen Linien, die Anzeige nennt 11 Meter bis zum Dach" width="860"></p>
+
+## Jede Dachkante ist ein Griff
+
+<p align="center"><img src="docs/kante.webp" alt="Déjà Vu hängt an der Dachkante und hangelt um eine Hausecke, der gelbe Pfeil zeigt das Ziel der Übung" width="860"></p>
+
+Reicht ein Sprung nicht ganz aufs Dach, greift Déjà Vu die Kante und zieht sich hoch. Lass die Richtung los, und er bleibt hängen. Seitwärts hangelst du dem Dachrand entlang, auch um Hausecken, bis zur nächsten Leiter oder zu einer Stelle, an der du hochkommst. Vom Dach aus hängst du dich mit **V** oder **Klettern** über den Rand und lässt mit **C** oder **Lösen** los.
+
+- **Kantenschule:** sechs Übungen vom ersten Griff bis zum Sprung über die Gasse
+- **735 Aufstiege:** Leitern, Rohre, Simse und Balkone, 185 davon neu
+- **Griffrhythmus:** wer den nächsten Schub im Takt drückt, klettert schneller
+- **Dachbuch:** betretene Dächer bleiben auf der Karte mint eingefärbt
+
+Im Spielmodell sind damit 983 von 1001 Dächern zu Fuss erreichbar, vorher waren es 650. Wie das gemessen ist, steht unter [Kantengriff](pruefung/KANTENGRIFF.md).
 
 ## Sechs Dachlinien
 
@@ -49,7 +62,7 @@ Abend in Aarau, die Dächer leuchten. Du bist **Déjà Vu**, Writer mit blauer C
 | Laufen, sprinten | WASD oder Pfeile, Shift | linker Stick, RT | linker Stick, Aussenring |
 | Umsehen | Maus ziehen, oder Komma und Punkt, Bild auf und Bild ab | rechter Stick | rechter Stick |
 | Springen, Salto | Leertaste, zweimal | A | Sprung, zweimal |
-| Klettern | V | LT | Klettern |
+| Klettern, Dachkante greifen | V | LT | Klettern |
 | Tief, loslassen | C | B | Tief |
 | Blick zum Ziel | F | rechten Stick drücken | Kompass antippen |
 | Neustart, Kontrollpunkt | R | Y | Pause |
@@ -87,18 +100,18 @@ sha256sum --check SHA256SUMS.txt                                   # Linux, Git 
 ```
 
 ```powershell
-Get-FileHash DEJA_VU_Aarau_Neon_R41_3.html -Algorithm SHA256       # Windows
+Get-FileHash DEJA_VU_Aarau_Neon_R59.html -Algorithm SHA256       # Windows
 ```
 
 ## Aufbau des Repositorys
 
 | Ordner oder Datei | Inhalt |
 |---|---|
-| `DEJA_VU_Aarau_Neon_R41_3.html` | das fertige Spiel |
+| `DEJA_VU_Aarau_Neon_R59.html` | das fertige Spiel |
 | `app/` | Icons, Name und Versionsnummer |
 | `tests/` | Browsertests der fertigen Spieldatei |
 | `tools/pruefen.mjs` | prüft Sicherheitsrichtlinie, Netzadressen, Version, Prüfsumme und private Daten |
-| `pruefung/` | Messwerte der Dachlinien |
+| `pruefung/` | Messwerte der Dachlinien und des Kantengriffs |
 
 ```sh
 node tools/pruefen.mjs

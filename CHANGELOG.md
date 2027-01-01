@@ -2,6 +2,34 @@
 
 Die Form folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Die neuste Version steht zuoberst.
 
+## R59 · 2027-01-01 · Jede Dachkante ist ein Griff
+
+Diese Ausgabe enthält auch alles, was seit R41.3 in den nicht veröffentlichten Ständen R42 bis R58 dazukam.
+
+### Neu
+
+- **Kantengriff:** Reicht ein Sprung nicht ganz aufs Dach, greift Déjà Vu die Kante. Mit Griffhilfe geschieht das von selbst, sobald du vorwärts drückst, sonst mit **V** oder **Klettern**. Er hangelt dem Dachrand entlang und um Hausecken, zieht sich hoch, lässt los oder stösst sich ab, auf Wunsch schräg.
+- **Ablassen:** An einer freien Dachkante hängt dich **V** über den Rand.
+- **Übergang:** Von der Leiter oben seitlich auf die Dachkante und von der Kante wieder an eine Leiter.
+- **Kantenschule** mit sechs Übungen an festen Orten in der Stadt. Der Fortschritt bleibt gespeichert.
+- **185 neue Aufstiege** an Häusern, die bisher kaum oder gar nicht erreichbar waren.
+- **Griffrhythmus:** Ein Schub im richtigen Moment nach dem letzten trägt weiter, bis zu dreimal gesteigert.
+- **Dachbuch:** Betretene Dächer sind auf der Karte mint eingefärbt und bleiben gespeichert.
+- Ist eine Kante zu hoch, nennt das Spiel den nächsten Aufstieg mit Entfernung und Richtung.
+- Aus R42 bis R58: Fassaden mit Leitern, Rohren, Simsen und Balkonen, Hangeln am Balkon, Fassadenrunde, Höhenrunde und Sprungtraining mit 18 Sprüngen, auch mit Anlauf.
+
+### Behoben
+
+- Wer gegen eine steile Böschung sprang, tauchte ins Gelände ein und erschien danach bis zu 4,7 m weiter oben.
+- In einzelnen Lücken des Gebäudeplans blieb Déjà Vu stecken.
+- Fehlt WebGL 2, nennt die Meldung wieder den Grund. Seit einem der Zwischenstände stand dort nur «3D-Start fehlgeschlagen».
+- In den Dachlinien sagt die Aktionszeile beim Aufstieg wieder, wann der Sprung wirkt.
+- Ein zu früher Schub an der Wand ging stillschweigend verloren. Jetzt folgt er, sobald die Hände frei sind.
+
+### Unverändert
+
+- Dachlinien, Zeitläufe, Dachtraining, Farbauftrag, Fassadenrunde und Höhenrunde verwenden weder Kantengriff noch neue Aufstiege. 28 Läufe mit gleichen Zufallseingaben ergaben in R58 und R59 in jedem Schritt dieselbe Bewegung.
+
 ## R41.3 · 2026-12-31 · Déjà Vu bleibt nirgends mehr stecken
 
 ### Behoben
