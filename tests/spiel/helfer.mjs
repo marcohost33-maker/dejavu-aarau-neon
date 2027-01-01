@@ -34,7 +34,7 @@ export async function buehne({halt=''}={}){
  await new Promise((ok,nein)=>{server.once('error',nein);server.listen(PORT,'127.0.0.1',ok)});
  // Software-WebGL. Zeiten daraus sind keine Gerätewerte.
  const browser=await chromium.launch({args:['--enable-unsafe-swiftshader','--use-angle=swiftshader']});
- const offen=[];
+ const offen=[],seiten=[];
  return {
   adresse:'http://127.0.0.1:'+PORT+'/',browser,anteil:halt?html.indexOf(halt)/html.length:1,
   weiter(){while(warten.length)warten.pop()()},
@@ -42,7 +42,7 @@ export async function buehne({halt=''}={}){
   async seite({breite=375,hoehe=667,touch=false,bewegung='no-preference',takt=true,vorher='',kontext=null,hash='',warten=true}={}){
    const ctx=kontext||await browser.newContext({viewport:{width:breite,height:hoehe},hasTouch:touch,isMobile:touch,reducedMotion:bewegung,bypassCSP:true,serviceWorkers:'block'});
    if(!kontext)offen.push(ctx);
-   const s=await ctx.newPage();s.fehler=[];
+   const s=await ctx.newPage();s.fehler=[];seiten.push(s);
    s.on('pageerror',e=>s.fehler.push(e.message));
    await s.addInitScript(({takt,vorher})=>{
     try{localStorage.setItem('dv.aarau.26.quality','.72')}catch{}
@@ -57,6 +57,9 @@ export async function buehne({halt=''}={}){
    if(warten)await s.waitForFunction(()=>!!window.pruef,null,{polling:100,timeout:90000});
    return s
   },
+  /** takt() rechnet schneller, als die Software zeichnet. Der Rest staut sich im Grafikprozess, auch nach dem Schliessen der
+   *  Seite, und das Laden der nächsten wartet darauf. Ein Lesezugriff arbeitet den Stau ab, bevor die nächste Prüfung beginnt. */
+  async leeren(){for(const s of seiten.splice(0))await s.evaluate(()=>{const g=pruef('gl').getContext();g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,new Uint8Array(4))}).catch(()=>{})},
   async ende(){for(const c of offen)await c.close().catch(()=>{});await browser.close();server.closeAllConnections?.();await new Promise(ok=>server.close(ok))}
  }
 }
@@ -69,6 +72,7 @@ export async function lauf(titel,pruefungen,wahlweise){
    n++;const t=Date.now();
    try{const notiz=await f(b);console.log('GRUEN '+name+(notiz?' · '+notiz:'')+' ['+((Date.now()-t)/1000).toFixed(1)+' s]')}
    catch(e){rot++;console.log('ROT   '+name+' · '+String(e.message).split('\n')[0])}
+   await b.leeren()
   }
  }catch(e){rot++;console.log('ROT   Abbruch · '+e.message)}
  if(!n){console.log('ROT   keine Prüfung ausgewählt');rot=1}
