@@ -2,6 +2,8 @@
 // Ein Mensch trifft den Absprung nie genau. Deshalb prüft der letzte Teil, wie viel Spielraum die Sprungübungen lassen.
 import {lauf,wahr,gleich} from './helfer.mjs';
 const PAD="window.pads=[];navigator.getGamepads=()=>window.pads;document.hasFocus=()=>true;window.neuesPad=id=>({index:0,id,connected:true,mapping:'standard',axes:[0,0,0,0],buttons:Array.from({length:17},()=>({pressed:false,value:0}))})";
+// Der 1. Januar 2027, ein Freitag, Tag 20819.
+const NEUJAHR="{const E=Date;window.Date=class extends E{constructor(...a){a.length?super(...a):super(2027,0,1,12)}static now(){return E.now()}}}";
 const wert=(s,c)=>s.evaluate(c=>pruef(c),c),bilder=(s,n)=>s.evaluate(n=>{for(let k=0;k<n;k++)takt(33)},n);
 
 /** Jedes Gerät bietet an(was) und aus(was). */
@@ -83,6 +85,30 @@ await lauf('Geräte',{
  async kantenlauf_mit_controller(b){
   const s=await b.seite({breite:320,hoehe:200,vorher:PAD}),g=await controller(s);g.zurueck=async()=>{await g.an('zurueck');await bilder(s,2);await g.aus('zurueck')};const r=await strecke(s,g,1);
   gleich([r.ende,r.m,r.i],[true,'result60',8],'im Ziel '+JSON.stringify(r));return (r.ms/1000).toFixed(1)+' s, '+r.zurueck+' × zurück'
+ },
+ async tageslinie_mit_fingern(b){
+  // Vom Startbild mit echten Berührungen bis ins Ziel, auf dem kleinsten Bildschirm.
+  const s=await b.seite({breite:320,hoehe:568,touch:true,vorher:NEUJAHR});await wert(s,'mobile=true;menu37(true);0');
+  const tippe=async q=>{const e=s.locator(q);await e.scrollIntoViewIfNeeded();await e.tap()};
+  await tippe('#openLauf60');await tippe('#open61');
+  const m=await s.evaluate(()=>{const s=document.querySelector('#sheet'),t=[...s.querySelectorAll('button')].map(e=>e.getBoundingClientRect());return [s.scrollWidth<=s.clientWidth,Math.min(...t.map(r=>r.height))>=44,Math.min(...t.map(r=>r.width))>=32,document.documentElement.scrollWidth]});
+  gleich(m,[true,true,true,320],'Platz und Tippflächen');
+  await tippe('[data-tag="20818"]');gleich(await wert(s,"$('day61').textContent"),'Donnerstag, 31. Dezember','gestern gewählt');await tippe('[data-tag="20819"]');await tippe('#run61');gleich(await wert(s,'[mode,line60.n]'),['game',20819],'läuft');
+  const g=await finger(s);g.zurueck=async()=>{await g.an('zurueck');await bilder(s,2);await g.aus('zurueck')};const r=await strecke(s,g,20816);
+  gleich([r.ende,r.m,r.i],[true,'result60',await wert(s,'course61(20816).marks.length')],'im Ziel '+JSON.stringify(r));return (r.ms/1000).toFixed(1)+' s, '+r.zurueck+' × zurück'
+ },
+ async kalender_mit_tasten_und_steuerkreuz(b){
+  const s=await b.seite({breite:740,hoehe:360,vorher:PAD+';'+NEUJAHR}),wo=()=>s.evaluate(()=>{const a=document.activeElement;return a.dataset.tag?+a.dataset.tag-20819:a.id||a.textContent});
+  await wert(s,'menu61(true);0');const weg=[await wo()];
+  for(const k of ['ArrowDown','ArrowUp','ArrowDown','ArrowUp','ArrowUp','ArrowLeft','ArrowDown','ArrowDown','ArrowDown','ArrowUp']){await s.keyboard.press(k);weg.push(await wo())}
+  // Freitag zuunterst: nach oben hinaus auf den Knopf, links ein Tag, nach unten wieder hinaus zum nächsten Knopf.
+  gleich(weg,['run61',0,-7,0,-7,-14,-15,-8,-1,'Alle Linien',0],'Pfeiltasten');
+  await s.keyboard.press('ArrowRight');gleich(await wo(),0,'morgen ist noch zu');await s.keyboard.press('ArrowLeft');await s.keyboard.press('Enter');gleich([await wert(s,"$('day61').textContent"),await wo()],['Donnerstag, 31. Dezember',-1],'Enter wählt');
+  await s.keyboard.press('Shift+Tab');gleich(await wo(),'run61','Tab hält nur einmal im Kalender');
+  await s.evaluate(()=>{window.pads=[neuesPad('Xbox Wireless Controller (STANDARD GAMEPAD)')]});await bilder(s,3);
+  const druck=async n=>{await s.evaluate(n=>{pads[0].buttons[n]={pressed:true,value:1}},n);await bilder(s,2);await s.evaluate(n=>{pads[0].buttons[n]={pressed:false,value:0}},n);await bilder(s,2)},spur=[];
+  for(const n of [13,12,14,15,15]){await druck(n);spur.push(await wo())}
+  gleich(spur,[-1,-8,-9,-8,-7],'Steuerkreuz');await druck(0);gleich(await wert(s,"$('day61').textContent"),'Freitag, 25. Dezember','A wählt');await wert(s,"$('run61').focus();0");await druck(0);gleich(await wert(s,'[mode,line60.n]'),['game',20812],'A startet')
  },
  async zweiter_finger(b){
   // Der linke Daumen hält den Stick. Pause, Karte und Anzeige müssen mit dem zweiten Finger trotzdem gehen, und nur einmal.

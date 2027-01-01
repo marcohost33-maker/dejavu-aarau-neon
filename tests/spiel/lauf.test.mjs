@@ -1,26 +1,6 @@
 // Kantenlauf: feste und eigene Strecken, Uhr, Rückkehr, Echo, Code, Spielstand und Bericht. Alles mit der Physik des Spiels gerechnet.
 import {lauf,wahr,gleich} from './helfer.mjs';
-// Der Läufer hält die Richtung zum nächsten Dach, sprintet und springt kurz vor einer Kante oder Wand. Nach einem Sturz geht er mit R zurück.
-export const LAEUFER=`window.E=k=>({x:0,z:0,jump:false,hold:false,softLow:false,low:false,sprint:false,act:false,dodge:false,do:false,doHold:false,grip:false,gripHold:false,...k});
- window.renne=(n,{w=0,d=.55,mitte=0,max=9000}={})=>{
-  if(n!==null)begin60(n);const l=line60,T=l.ticks;let sprung=0,leg=-1,seit=0,ruh=0,zur=false,sturz=0,griffe=0,war=null;
-  for(let t=1;t<=max&&line60===l&&!l.done;t++){
-   if(l.i!==leg){leg=l.i;seit=t;zur=mitte>0&&l.i>0}
-   if(zur&&(near(l.marks[l.i-1])<mitte||t-seit>320))zur=false;
-   const z=l.marks[zur?l.i-1:l.i],dx=z.x-p.x,dz=z.z-p.z,D=hypot(dx,dz),a=Math.atan2(dx,dz)+w*min(1,D/6),ux=sin(a),uz=cos(a),i={x:ux,z:-uz,sprint:true};
-   if(t-seit>1100){sturz++;seit=t;reset();continue}
-   if(p.action){if(p.action!==war){war=p.action;griffe+=!!p.action.o.free59}
-    if(!p.action.o.free59){i.x=i.z=0;i.sprint=false;i.gripHold=true}else if(p.action.stage==='lip'&&p.action.t>.25&&t%30===0)i.jump=true;else if(p.action.stage==='lip')i.x=i.z=0}
-   else if(p.ground){sprung=0;const g=!p.onRoof37&&z.y-p.y>3.3&&findGate37();
-    if(g&&g.id===z.id){i.x=i.z=0;i.grip=i.gripHold=true}
-    else{if(l.i&&!p.onRoof37&&z.y-p.y>3.3&&++ruh>30){ruh=0;sturz++;seit=t;reset();continue}
-     const v=surface(p.x+ux*d,p.z+uz*d,p.y+.36).y,vor=roof37(p.x+ux*.5,p.z+uz*.5);
-     if(!zur&&v<p.y-.55&&z.y>p.y-4.5||vor>p.y+.6||hypot(p.vx,p.vz)<1&&t-seit>40){i.jump=true;sprung=1}}
-   }else{i.hold=sprung&&p.vy>0;if(D<1.2){i.x=i.z=0;i.sprint=false}}
-   if(i.jump)i.hold=true;simulate(E(i),H)
-  }
-  return {ok:l.done,ms:l.ms,soll:Math.round(l.ticks*1000/120+l.lost),sturz,griffe,lost:l.lost,times:l.times.slice()}
- };0`;
+import {LAEUFER} from './laeufer.mjs';
 const buehne=async(b,o)=>{const s=await b.seite(o);await s.evaluate(c=>pruef(c),LAEUFER);return s};
 const js=(s,c)=>s.evaluate(c=>pruef(c),c),text=(s,q)=>s.evaluate(q=>document.querySelector(q)?.textContent.trim()??null,q);
 const knopf=(s,t)=>s.evaluate(t=>{const k=[...document.querySelectorAll('#sheet button')].find(b=>b.textContent.trim().toLowerCase().startsWith(t.toLowerCase()));if(!k)throw Error('Knopf fehlt: '+t);k.click()},t);
@@ -92,7 +72,7 @@ await lauf('Lauf',{
   // Tippen: Buchstaben gehören ins Feld, nicht zu den Kürzeln des Spiels.
   await knopf(s,'Code eingeben');await s.keyboard.type('pjmk');gleich(await js(s,'[mode,$("field60").value]'),['code60','pjmk'],'Kürzel ruhen im Feld');
   await s.keyboard.press('Enter');wahr((await text(s,'#wrong60')).includes('unvollständig'),'Hinweis');gleich(await js(s,'code60(mine60())'),code,'alte Linie bleibt');
-  const neu=await js(s,'code60(courseOf60(0))');await s.fill('#field60',neu);await s.keyboard.press('Enter');wahr((await text(s,'#sheet')).includes('Linie übernommen'),'übernommen');gleich(await js(s,'[code60(mine60()),record60(-1)]'),[neu,null],'neue Linie ohne Zeit');
+  const neu=await js(s,'code60(courseOf60(0))');await s.fill('#field60',neu);await knopf(s,'Eigene Linie ersetzen');wahr((await text(s,'#sheet')).includes('Linie übernommen'),'übernommen');gleich(await js(s,'[code60(mine60()),record60(-1)]'),[neu,null],'neue Linie ohne Zeit');
   await js(s,'renne(-1);0');gleich(await text(s,'#heading'),'Im Ziel','eigene Linie laufbar');
   const t=await js(s,'last60(record60(-1))'),z=await b.seite({kontext:s.context()});gleich(await js(z,'[code60(mine60()),last60(record60(-1))]'),[neu,t],'nach dem Neuladen');
   return r.marken+' Dächer, '+(zeit/1000).toFixed(1)+' s, '+code.length+' Zeichen'
@@ -104,7 +84,7 @@ await lauf('Lauf',{
    const alt=JSON.parse(o.datei);delete alt.progress.roofs60;o.alt='roofs60' in progressRead31(alt.progress);
    o.kaputt=[7,{school:'x',roofs:'<',times:[[1]],own:{code:'K60-1'}},{roofs:'A'.repeat(9999)}].map(k=>{alt.progress.roofs60=k;return progressRead31(alt.progress).roofs60});
    o.stabil=JSON.stringify(progressRead31(d.progress))===JSON.stringify(progressRead31(progressRead31(d.progress)));return o})()`);
-  gleich(r.alt,false,'alter Stand');gleich(r.kaputt[1],{school:0,roofs:'',times:Array(6).fill(null),own:null},'Beschädigtes fällt weg');wahr(r.stabil,'zweimal lesen gibt dasselbe');wahr(r.klein<1800,'klein '+r.klein);
+  gleich(r.alt,false,'alter Stand');gleich(r.kaputt[1],{school:0,roofs:'',times:Array(6).fill(null),own:null,days:{}},'Beschädigtes fällt weg');wahr(r.stabil,'zweimal lesen gibt dasselbe');wahr(r.klein<1800,'klein '+r.klein);
   const z=await buehne(b),n=await js(z,`(()=>{const a=unlock31,d=JSON.parse(${JSON.stringify(r.datei)});renne(0,{mitte:1.2,w:.08,d:.9});const eigene=record60(0).times;a(union31(progressRead31(d.progress)));return {ist:[passed59,[...roofs59].sort().join(),record60(0).times,record60(4).times,code60(mine60()),record60(-1).times],eigene}})()`);
   const schnell=n.eigene.at(-1)<r.soll[2].at(-1)?n.eigene:r.soll[2];r.soll[2]=schnell;const da=new Set(n.ist[1].split(','));wahr(r.soll[1].split(',').every(k=>da.has(k)),'alle Dächer übernommen');r.soll[1]=n.ist[1];gleich(n.ist,r.soll,'auf einem anderen Gerät ergänzt');
   // Der echte Weg über das Menü mit einer Datei.
@@ -116,7 +96,7 @@ await lauf('Lauf',{
   const s=await buehne(b,{vorher:"Object.defineProperty(navigator,'clipboard',{value:{writeText:async t=>{window.kopie=t}}})"});
   await js(s,`home();jobs45.set('1',{p50ms:16.7,p95ms:18.34,over50ms:2,intervals:2650,bufferAtStart:[1170,2532],route45:{limited:0,parts:track45.map((key,j)=>({key,p95ms:17+j}))}});renne(0);close60();home();device45();0`);
   await knopf(s,'Bericht');await knopf(s,'Kopieren');const t=await s.evaluate(()=>window.kopie);
-  gleich(t.split('\n'),['DÉJÀ VU Aarau Neon R60 · Bericht vom Gerät','Normal · Drei Orte · 1170 × 2532 px · Median 16,7 ms · P95 18,3 ms · 2 von 2650 über 50 ms','   P95 je Ort: Gleisblick 17,0 ms · Stadtterrasse 18,0 ms · Bahnhof West 19,0 ms','Eingabe: Tastatur · Kantenschule 0 von 6 · Kantenlauf 1 von 6 · '+await js(s,'roofs59.size')+' Dächer entdeckt'],'Text');
+  gleich(t.split('\n'),['DÉJÀ VU Aarau Neon R61 · Bericht vom Gerät','Normal · Drei Orte · 1170 × 2532 px · Median 16,7 ms · P95 18,3 ms · 2 von 2650 über 50 ms','   P95 je Ort: Gleisblick 17,0 ms · Stadtterrasse 18,0 ms · Bahnhof West 19,0 ms','Eingabe: Tastatur · Kantenschule 0 von 6 · Kantenlauf 1 von 6 · Tageslinien 0 · '+await js(s,'roofs59.size')+' Dächer entdeckt'],'Text');
   gleich(await text(s,'#sheet .choices button'),'Kopiert','Rückmeldung');
   await s.keyboard.press('Escape');gleich(await text(s,'#heading'),'Gerätetest','zurück')
  }

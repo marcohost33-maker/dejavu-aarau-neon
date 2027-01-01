@@ -2,6 +2,26 @@
 
 Die Form folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Die neuste Version steht zuoberst.
 
+## R61 · 2027-01-01 · Linie des Tages
+
+### Neu
+
+- **Linie des Tages** im Kantenlauf: jeden Tag eine andere Linie, für alle dieselbe, montags leicht, sonntags knifflig. 364 geprüfte Linien liegen in der Datei, das Datum des Geräts wählt aus. Nach 52 Wochen beginnt die Reihe von vorn.
+- **Kalender** mit der laufenden Woche und den drei davor. Verpasste Tage bleiben so lange offen. Es gibt keine Serien und keine Erinnerungen.
+- **Ergebnis teilen:** Datum, Zeit, Medaille und Code als Text. Auf dem Telefon öffnet sich das Teilen des Geräts, sonst wird kopiert. Das Spiel sendet nichts von selbst.
+- **Code eingeben → Laufen:** Eine geteilte Linie lässt sich laufen, ohne dass sie die eigene ersetzt. Der ganze geteilte Text darf ins Feld.
+- Im Kalender folgen Pfeiltasten und Steuerkreuz den Tagen und Wochen.
+- Die Spielstanddatei enthält auch die Zeiten der letzten 35 gelaufenen Tage. Ältere Dateien gelten weiter.
+
+### Behoben
+
+- **Zwei offene Tabs:** Ein älterer Tab überschreibt beim Weiterspielen keine Bestzeiten, Dächer und Übungen mehr, die inzwischen in einem anderen dazugekommen sind.
+
+### Geprüft
+
+- Alle 364 Linien laufen in Chromium, Firefox und WebKit ohne Sturz und auf die Millisekunde gleich.
+- Dachlinien, Zeitläufe, Dachtraining, Farbauftrag, Fassadenrunde und Höhenrunde rechnen wie in R58.
+
 ## R60 · 2027-01-01 · Kantenlauf
 
 ### Neu

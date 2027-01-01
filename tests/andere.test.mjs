@@ -12,6 +12,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { inflateSync } from 'node:zlib';
 import { WURZEL, fassung } from '../tools/pruefen.mjs';
+import { LAEUFER } from './spiel/laeufer.mjs';
 
 const BROWSER = {
   firefox: port => ({
@@ -73,6 +74,10 @@ function farben(png) {
 const wahl = process.env.NEON_BROWSER ? [process.env.NEON_BROWSER] : Object.keys(BROWSER);
 for (const name of wahl) assert.ok(BROWSER[name], `Unbekannter Browser ${name}`);
 const html = readFileSync(process.env.NEON_HTML || join(WURZEL, readdirSync(WURZEL).find(n => /^DEJA_VU_.*\.html$/.test(n)) || 'Spieldatei fehlt'));
+// Zweite Adresse für Messungen im Spielbereich: dieselbe Datei mit einer Zeile an der Marke TEST_HOOK und ohne Sicherheitsrichtlinie.
+const teile = html.toString('utf8').replace(/<meta http-equiv="Content-Security-Policy"[^>]*>/, '').split('// TEST_HOOK');
+assert.equal(teile.length, 2, 'Marke TEST_HOOK');
+const messung = Buffer.from(teile.join('window.pruef=code=>eval(code);'));
 
 for (const [nr, name] of wahl.entries()) describe(name, { concurrency: false }, () => {
   let t, server, url;
@@ -80,7 +85,7 @@ for (const [nr, name] of wahl.entries()) describe(name, { concurrency: false }, 
   const drehung = async () => Number(/rotate\((.*)rad\)/.exec(await t.js('return document.querySelector("#arrowAR").style.transform'))?.[1]);
   const offen = 'const s=document.querySelector("#overlay");return !!s&&!s.hidden';
   before(async () => {
-    server = createServer((q, a) => { if (q.url !== '/') { a.writeHead(404); return a.end(); } a.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); a.end(html); });
+    server = createServer((q, a) => { const d = { '/': html, '/messung': messung }[q.url]; a.writeHead(d ? 200 : 404, { 'content-type': 'text/html; charset=utf-8' }); a.end(d); });
     await new Promise(ok => server.listen(0, '127.0.0.1', ok));
     url = `http://127.0.0.1:${server.address().port}/`;
     t = await treiber(name, Number(process.env.NEON_TREIBERPORT || 4820) + nr);
@@ -122,5 +127,22 @@ for (const [nr, name] of wahl.entries()) describe(name, { concurrency: false }, 
     await t.klick('#helpAR');
     await t.bis('return !!document.querySelector("#calmAR")', 'die Einstellungen', 15000);
     assert.equal(await t.js('return document.querySelector("#calmAR").checked'), !vorher);
+  });
+
+  // Sinus und Kosinus dürfen sich zwischen Motoren in der letzten Stelle unterscheiden. Deshalb muss jede Tageslinie auch hier zu schaffen sein.
+  test('Alle 364 Tageslinien sind zu schaffen', async c => {
+    await t.geh(url + 'messung');
+    await t.bis('return !!window.pruef', 'die Messseite');
+    await t.js('pruef(arguments[0]+";record36=false;0")', LAEUFER);
+    const soll = JSON.parse(readFileSync(new URL('./spiel/tageslinien.json', import.meta.url))), schlecht = []; let gleich = 0, weit = 0;
+    for (let k = 0; k < 364; k += 13) {
+      const r = JSON.parse(await t.js(`return pruef(arguments[0])`, `JSON.stringify(Array.from({length:13},(_,i)=>{const d=20819+${k}+i,o=[];for(const q of [{},{w:-.08,d:.4}]){const a=renne(d,q);book61=null;best60.clear();o.push([a.ok,a.sturz,a.ms,goal60(d,0)])}return o}))`));
+      r.forEach((o, i) => {
+        if (!o.some(a => a[0] && !a[1] && a[2] <= a[3])) schlecht.push([k + i, o]);
+        o.forEach((a, j) => { const ab = Math.abs(a[2] - soll[k + i][j]); gleich += !ab; weit = Math.max(weit, ab); });
+      });
+    }
+    c.diagnostic(`${gleich} von 728 Läufen auf die Millisekunde wie in Chromium, grösste Abweichung ${weit} ms`);
+    assert.deepEqual(schlecht, [], 'Linien ohne sauberen Goldlauf');
   });
 });

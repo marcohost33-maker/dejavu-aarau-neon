@@ -1,6 +1,6 @@
 <h1 align="center">DÉJÀ VU · Aarau Neon</h1>
 
-<p align="center"><b><a href="DEJA_VU_Aarau_Neon_R60.html">⬇ HTML herunterladen</a></b> &nbsp;·&nbsp; Version R60 · Vorschau</p>
+<p align="center"><b><a href="DEJA_VU_Aarau_Neon_R61.html">⬇ HTML herunterladen</a></b> &nbsp;·&nbsp; Version R61 · Vorschau</p>
 <p align="center"><sub>Eine Datei · läuft offline · ohne Konto · sendet keine Daten</sub></p>
 
 <p align="center"><img src="docs/titel.webp" alt="Startmenü: Déjà Vu mit blauer Cap und Sprühdose am Bahnhofplatz, links die Auswahl Parcours, Rabenflug, Farbauftrag und Zeitlauf" width="860"></p>
@@ -9,7 +9,7 @@ Abend in Aarau, die Dächer leuchten. Du bist **Déjà Vu**, Writer mit blauer C
 
 ## Loslegen
 
-1. Lade die [Spieldatei](DEJA_VU_Aarau_Neon_R60.html) herunter (auf GitHub oben rechts: *Download raw file*) und öffne sie im Browser. Sie braucht **WebGL 2**.
+1. Lade die [Spieldatei](DEJA_VU_Aarau_Neon_R61.html) herunter (auf GitHub oben rechts: *Download raw file*) und öffne sie im Browser. Sie braucht **WebGL 2**.
 2. Tippe auf **Parcours starten** für die 15 Stationen am Bahnhof oder auf **Klettern & Dächer** für Kantenschule, Kantenlauf, Dachlinien und Training.
 3. Für den Anfang passt die **Kantenschule** mit sechs kurzen Übungen. Danach der **Kantenlauf** mit dem Gartensprung oder die Dachlinie **Gleiswind · Mit Hilfe**. Halte **V** oder **Klettern**, bis «Dachkante» erscheint, und zieh dich mit **Sprung** hoch. Der Pfeil oben zeigt den Weg zum ersten Kreis.
 
@@ -49,7 +49,17 @@ Berühre sieben oder acht Dächer in ihrer Reihenfolge. Wie du hinkommst, entsch
 - **Echo:** deine Bestzeit läuft auf Wunsch mit
 - **Eigene Linie:** lauf über die Dächer deiner Wahl und gib sie als kurzen Code weiter. Darin stehen nur Orte im Spiel
 
-Die Medaillenzeiten stammen von einem Testprogramm, das die Linien läuft, und sind noch nicht mit Menschen erprobt. Mehr dazu unter [Kantenlauf](pruefung/KANTENLAUF.md).
+### Linie des Tages
+
+<p align="center"><img src="docs/tageslinie.webp" alt="Kalender der Linie des Tages: vier Wochen mit Gold und Silber an gelaufenen Tagen, heute ist noch offen, darüber Dächer, Medaillenzeiten und der Knopf Loslaufen" width="860"></p>
+
+Jeden Tag steht eine andere Linie bereit, für alle dieselbe. Montags ist sie leicht, sonntags knifflig. Das Spiel braucht dafür kein Netz: 364 geprüfte Linien liegen in der Datei, und das Datum deines Geräts wählt eine aus.
+
+- **Kalender:** Die laufende Woche und die drei davor bleiben offen. Wer einen Tag auslässt, verliert nichts
+- **Teilen:** Datum, Zeit, Medaille und Code als kurzer Text. Wer ihn unter *Code eingeben* einfügt, läuft dieselbe Linie
+- **Zwei Startarten:** Die Hälfte der Linien beginnt am Boden, die andere schon auf einem Dach
+
+Die Medaillenzeiten stammen von einem Testprogramm, das die Linien läuft, und sind noch nicht mit Menschen erprobt. Mehr dazu unter [Kantenlauf](pruefung/KANTENLAUF.md) und [Linie des Tages](pruefung/TAGESLINIE.md).
 
 ## Sechs Dachlinien
 
@@ -109,7 +119,7 @@ Alles bleibt in deinem Browser. Er kann die Daten löschen, besonders bei lokal 
 
 Dies ist eine Vorschau.
 
-- Geprüft wird automatisch in Chromium, Firefox und WebKit, dem Motor von Safari, jeweils ohne echte Grafikkarte. In Firefox und WebKit prüfen wir Start, Bild, Laufen, Umsehen, Pause und gespeicherte Einstellungen, in Chromium deutlich mehr. **Auf echten Telefonen, Laptops und mit echten Controllern ist das Spiel noch nicht abgenommen.** Zur Bildrate auf deinem Gerät sagen wir deshalb nichts. Unter *Optionen → Bildzeiten messen* misst du sie selbst.
+- Geprüft wird automatisch in Chromium, Firefox und WebKit, dem Motor von Safari, jeweils ohne echte Grafikkarte. In Firefox und WebKit prüfen wir Start, Bild, Laufen, Umsehen, Pause, gespeicherte Einstellungen und alle 364 Tageslinien, in Chromium deutlich mehr. **Auf echten Telefonen, Laptops und mit echten Controllern ist das Spiel noch nicht abgenommen.** Zur Bildrate auf deinem Gerät sagen wir deshalb nichts. Unter *Optionen → Bildzeiten messen* misst du sie selbst.
 - WebKit unter Linux ist nicht Safari auf dem iPhone. Dort können Grafik, Ton und Fingerbedienung abweichen.
 - **Das Spiel ist keine Anleitung für echte Dächer.** Gebäude und Gelände beruhen auf Geodaten, Routen, Hindernisse und Figuren sind erfunden. Klettere nicht auf fremde Gebäude. Ein Sturz ist lebensgefährlich, an Bahnanlagen auch der Strom.
 
@@ -124,18 +134,18 @@ sha256sum --check SHA256SUMS.txt                                   # Linux, Git 
 ```
 
 ```powershell
-Get-FileHash DEJA_VU_Aarau_Neon_R60.html -Algorithm SHA256       # Windows
+Get-FileHash DEJA_VU_Aarau_Neon_R61.html -Algorithm SHA256       # Windows
 ```
 
 ## Aufbau des Repositorys
 
 | Ordner oder Datei | Inhalt |
 |---|---|
-| `DEJA_VU_Aarau_Neon_R60.html` | das fertige Spiel |
+| `DEJA_VU_Aarau_Neon_R61.html` | das fertige Spiel |
 | `app/` | Icons, Name und Versionsnummer |
 | `tests/` | Browsertests der fertigen Spieldatei |
 | `tools/pruefen.mjs` | prüft Sicherheitsrichtlinie, Netzadressen, Version, Prüfsumme und private Daten |
-| `pruefung/` | Messwerte der Dachlinien, des Kantengriffs und des Kantenlaufs |
+| `pruefung/` | Messwerte der Dachlinien, des Kantengriffs, des Kantenlaufs und der Tageslinien |
 
 ```sh
 node tools/pruefen.mjs
