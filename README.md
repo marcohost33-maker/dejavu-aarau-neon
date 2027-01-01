@@ -1,6 +1,6 @@
 <h1 align="center">DÉJÀ VU · Aarau Neon</h1>
 
-<p align="center"><b><a href="DEJA_VU_Aarau_Neon_R59.html">⬇ HTML herunterladen</a></b> &nbsp;·&nbsp; Version R59 · Vorschau</p>
+<p align="center"><b><a href="DEJA_VU_Aarau_Neon_R59_1.html">⬇ HTML herunterladen</a></b> &nbsp;·&nbsp; Version R59.1 · Vorschau</p>
 <p align="center"><sub>Eine Datei · läuft offline · ohne Konto · sendet keine Daten</sub></p>
 
 <p align="center"><img src="docs/titel.webp" alt="Startmenü: Déjà Vu mit blauer Cap und Sprühdose am Bahnhofplatz, links die Auswahl Parcours, Rabenflug, Farbauftrag und Zeitlauf" width="860"></p>
@@ -9,7 +9,7 @@ Abend in Aarau, die Dächer leuchten. Du bist **Déjà Vu**, Writer mit blauer C
 
 ## Loslegen
 
-1. Lade die [Spieldatei](DEJA_VU_Aarau_Neon_R59.html) herunter (auf GitHub oben rechts: *Download raw file*) und öffne sie im Browser. Sie braucht **WebGL 2**.
+1. Lade die [Spieldatei](DEJA_VU_Aarau_Neon_R59_1.html) herunter (auf GitHub oben rechts: *Download raw file*) und öffne sie im Browser. Sie braucht **WebGL 2**.
 2. Tippe auf **Parcours starten** für die 15 Stationen am Bahnhof oder auf **Klettern & Dächer** für Kantenschule, Dachlinien und Training.
 3. Für den Anfang passt die **Kantenschule** mit sechs kurzen Übungen. Danach die Dachlinie **Gleiswind · Mit Hilfe**. Halte **V** oder **Klettern**, bis «Dachkante» erscheint, und zieh dich mit **Sprung** hoch. Der Pfeil oben zeigt den Weg zum ersten Kreis.
 
@@ -23,7 +23,8 @@ Reicht ein Sprung nicht ganz aufs Dach, greift Déjà Vu die Kante und zieht sic
 
 - **Kantenschule:** sechs Übungen vom ersten Griff bis zum Sprung über die Gasse
 - **735 Aufstiege:** Leitern, Rohre, Simse und Balkone, 185 davon neu
-- **Griffrhythmus:** wer den nächsten Schub im Takt drückt, klettert schneller
+- **Griffrhythmus:** wer den nächsten Schub im Takt drückt, klettert schneller. Wer nicht tippen mag, hält **Sprung** gedrückt
+- **Controller:** die Hinweise nennen die Tasten deines Controllers, getrennt nach Xbox, PlayStation und Nintendo
 - **Dachbuch:** betretene Dächer bleiben auf der Karte mint eingefärbt
 
 Im Spielmodell sind damit 983 von 1001 Dächern zu Fuss erreichbar, vorher waren es 650. Wie das gemessen ist, steht unter [Kantengriff](pruefung/KANTENGRIFF.md).
@@ -100,14 +101,14 @@ sha256sum --check SHA256SUMS.txt                                   # Linux, Git 
 ```
 
 ```powershell
-Get-FileHash DEJA_VU_Aarau_Neon_R59.html -Algorithm SHA256       # Windows
+Get-FileHash DEJA_VU_Aarau_Neon_R59_1.html -Algorithm SHA256       # Windows
 ```
 
 ## Aufbau des Repositorys
 
 | Ordner oder Datei | Inhalt |
 |---|---|
-| `DEJA_VU_Aarau_Neon_R59.html` | das fertige Spiel |
+| `DEJA_VU_Aarau_Neon_R59_1.html` | das fertige Spiel |
 | `app/` | Icons, Name und Versionsnummer |
 | `tests/` | Browsertests der fertigen Spieldatei |
 | `tools/pruefen.mjs` | prüft Sicherheitsrichtlinie, Netzadressen, Version, Prüfsumme und private Daten |

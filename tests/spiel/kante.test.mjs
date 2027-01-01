@@ -26,6 +26,14 @@ await lauf('Kante',{
   await s.keyboard.press(' ');await s.evaluate(()=>{for(let n=0;n<110;n++)takt()});await s.keyboard.up('w');
   wahr(unter,'steht unter dem Vorsprung');gleich(await s.evaluate(()=>pruef('[school59.won,p.onRoof37]')),[true,true],'W halten und Leertaste antippen genügt')
  },
+ async schraeg_und_seitlich(b){
+  // Drei Orte mit schrägem Anlauf: Wer die Richtung hält, will hinauf und nicht seitwärts hangeln.
+  // Zwei Orte unter dem Dachrand: Die Kante liegt seitlich hinter der Figur.
+  const s=await buehne(b),r=await s.evaluate(()=>pruef(`[[973.3,414.6,3.68],[422,825.9,6.22],[421.6,171.5,.88],[672.4,499,4.08],[381.7,185.2,5.52]].map(([x,z,a])=>{
+   hin(x-3.4*sin(a),z-3.4*cos(a),a);let j=false,griff=false;
+   for(let n=0;n<420&&!(j&&p.ground&&n>20);n++){const J=!j&&(hypot(p.x-x,p.z-z)<1.25||n>90);evolve35(E({x:sin(a),z:-cos(a),sprint:true,hold:true,jump:J}),H);if(J)j=true;griff||=!!p.action?.o.free59}return [griff,p.onRoof37]})`));
+  gleich(r,Array(5).fill([true,true]),'greift und zieht sich hoch')
+ },
  async um_die_ecke(b){
   const s=await buehne(b),r=await s.evaluate(()=>pruef(`(()=>{
    hin(134.48,585.2,3.408);for(let n=0;n<200&&p.action?.stage!=='lip';n++)evolve35(p.action?E({}):E({x:sin(3.408),z:-cos(3.408),grip:n%20===19}),H);
@@ -75,9 +83,9 @@ await lauf('Kante',{
  },
  async griffrhythmus(b){
   const s=await buehne(b),r=await s.evaluate(()=>pruef(`(()=>{const g=gates37.find(g=>g.build.h>22&&g.build.type!==3&&g.key<1000);
-   const steige=f=>{resetTour37(g);evolve35(E({grip:true}),H);for(let n=0;n<200&&p.action.stage!=='rise';n++)evolve35(E({}),H);const y=p.y;for(let n=0;n<600;n++)evolve35(E({jump:f(n,p.action)}),H);return (p.y-y)/5};
-   return {ohne:steige(()=>false),haemmern:steige(n=>n%8===0),takt:steige((n,a)=>!a.boost&&(a.recover||0)<.08)}})()`));
-  wahr(r.ohne<r.haemmern&&r.takt>r.haemmern*1.05,'Takt lohnt sich '+JSON.stringify(r));wahr(r.haemmern>2,'zu früher Druck geht nicht verloren '+r.haemmern);wahr(r.takt<3.2,'bleibt unter dem Tempo der Dachlinien '+r.takt);
+   const steige=(f,hold=false)=>{resetTour37(g);evolve35(E({grip:true}),H);for(let n=0;n<200&&p.action.stage!=='rise';n++)evolve35(E({}),H);const y=p.y;for(let n=0;n<600;n++)evolve35(E({jump:f(n,p.action),hold}),H);return (p.y-y)/5};
+   return {ohne:steige(()=>false),haemmern:steige(n=>n%8===0),takt:steige((n,a)=>!a.boost&&(a.recover||0)<.08),halten:steige(n=>n===0,true)}})()`));
+  wahr(r.ohne<r.haemmern&&r.takt>r.haemmern*1.05,'Takt lohnt sich '+JSON.stringify(r));wahr(r.halten>1.9&&r.halten<r.takt,'Halten ersetzt das Hämmern '+r.halten);wahr(r.haemmern>2,'zu früher Druck geht nicht verloren '+r.haemmern);wahr(r.takt<3.2,'bleibt unter dem Tempo der Dachlinien '+r.takt);
   return Object.values(r).map(v=>v.toFixed(2)).join(' / ')+' m/s'
  },
  async gelaende(b){

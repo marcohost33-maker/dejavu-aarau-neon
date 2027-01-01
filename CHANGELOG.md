@@ -2,6 +2,20 @@
 
 Die Form folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Die neuste Version steht zuoberst.
 
+## R59.1 · 2027-01-01 · Auch schräg, spät und mit jedem Gerät
+
+### Verbessert
+
+- **Schräger Anlauf:** Wer die Laufrichtung nach dem Griff hält, zieht sich hoch. Bisher hangelte Déjà Vu dann manchmal seitwärts davon.
+- **Unter dem Dachrand:** Liegt die Kante bis zu einer Armlänge seitlich hinter dem Kopf, greift er sie jetzt auch. Im Messlauf gelingen 796 statt 745 von 900 Sprüngen, keiner ist schlechter geworden.
+- **Controller:** Die Hinweise nennen die Tasten des Controllers, sobald einer benutzt wird. Xbox, PlayStation und Nintendo haben eigene Zeichen. Bisher stand dort immer die Tastatur.
+- **Halten statt Hämmern:** An der Wand wiederholt gehaltener Sprung den Schub, ohne Taktbonus.
+
+### Behoben
+
+- Die Übung «Mit Anlauf» der Kantenschule stand an einem offenen Vordach. Wer spät absprang, lief darunter hindurch. Sie steht jetzt an einer geschlossenen Hauswand.
+- Auf dem Telefon nennen die Hinweise beim Hängen die Knöpfe so, wie sie angeschrieben sind: «Hoch» und «Lösen».
+
 ## R59 · 2027-01-01 · Jede Dachkante ist ein Griff
 
 Diese Ausgabe enthält auch alles, was seit R41.3 in den nicht veröffentlichten Ständen R42 bis R58 dazukam.
