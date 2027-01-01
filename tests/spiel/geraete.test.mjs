@@ -6,16 +6,16 @@ const wert=(s,c)=>s.evaluate(c=>pruef(c),c),bilder=(s,n)=>s.evaluate(n=>{for(let
 
 /** Jedes Gerät bietet an(was) und aus(was). */
 async function tastatur(s){
- const K={vor:'w',links:'a',rechts:'d',sprint:'Shift',sprung:' ',klettern:'v',tief:'c'};
+ const K={vor:'w',links:'a',rechts:'d',sprint:'Shift',sprung:' ',klettern:'v',tief:'c',blick:'f',zurueck:'r'};
  return {an:k=>s.keyboard.down(K[k]),aus:k=>s.keyboard.up(K[k])}
 }
 async function controller(s){
  await s.evaluate(()=>{window.pads=[neuesPad('Xbox Wireless Controller (STANDARD GAMEPAD)')]});
- const setze=(k,v)=>s.evaluate(([k,v])=>{const p=pads[0],b={sprung:0,tief:1,klettern:6,sprint:7}[k];if(k==='vor')p.axes[1]=-v;else if(k==='links')p.axes[0]=-v;else if(k==='rechts')p.axes[0]=v;else p.buttons[b]={pressed:!!v,value:v}},[k,v]);
+ const setze=(k,v)=>s.evaluate(([k,v])=>{const p=pads[0],b={sprung:0,tief:1,zurueck:3,klettern:6,sprint:7,blick:11}[k];if(k==='vor')p.axes[1]=-v;else if(k==='links')p.axes[0]=-v;else if(k==='rechts')p.axes[0]=v;else p.buttons[b]={pressed:!!v,value:v}},[k,v]);
  return {an:k=>setze(k,1),aus:k=>setze(k,0)}
 }
 async function finger(s){
- const c=await s.context().newCDPSession(s),f=new Map(),r={},knopf={sprung:'#leap',klettern:'#grip18',tief:'#duck18'};
+ const c=await s.context().newCDPSession(s),f=new Map(),r={},knopf={sprung:'#leap',klettern:'#grip18',tief:'#duck18',blick:'#navAR',zurueck:'#do18'};
  const ort=q=>s.evaluate(q=>{const e=document.querySelector(q),r=e.getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/2;if(!r.width||!e.contains(document.elementFromPoint(x,y)))throw Error(q+' ist nicht antippbar');return {x,y,r:r.width}},q);
  const sende=(type,touchPoints)=>c.send('Input.dispatchTouchEvent',{type,touchPoints}),mitte=await ort('#stick');
  const stick=async()=>{
@@ -46,7 +46,59 @@ async function schule(s,g){
  }
  gleich(offen,[],'nicht geschaffte Übungen');return [...hinweise]
 }
+/** Eine ganze Strecke, wie ein Mensch sie läuft: Blick aufs nächste Dach, vorwärts, Sprint, Sprung an der Kante. */
+async function strecke(s,g,n){
+ await wert(s,`start(0);begin60(${n});0`);await bilder(s,4);
+ const lage=()=>s.evaluate(()=>pruef(`(()=>{const l=line60;if(!l||l.done||mode!=='game')return {ende:true,m:mode,i:l?.i,ms:l?.ms};const m=l.marks[l.i],a=sin(p.face),b=cos(p.face),d=Math.atan2(sin(face(p,m)-yaw),cos(face(p,m)-yaw));
+  return {i:l.i,fern:near(m),a:p.action?(p.action.o.free59?p.action.stage:'wand'):'',boden:p.ground,quer:Math.abs(d),leiter:!p.onRoof37&&m.y-p.y>3.3&&!!findGate37(),tief:l.i>0&&!p.onRoof37&&p.ground&&m.y-p.y>3.3,
+   kante:surface(p.x+a*.75,p.z+b*.75,p.y+.36).y<p.y-.55&&m.y>p.y-4.5,mauer:roof37(p.x+a*.6,p.z+b*.6)>p.y+.6,steht:hypot(p.vx,p.vz)<.5}})()`));
+ const gedrueckt=new Set(),an=async k=>{if(!gedrueckt.has(k)){gedrueckt.add(k);await g.an(k)}},aus=async k=>{if(gedrueckt.delete(k))await g.aus(k)},tipp=async(k,n=2)=>{await an(k);await bilder(s,n);await aus(k)};
+ let zurueck=0,steht=0,fest=0,z,k=0;
+ for(;k<900;k++){
+  z=await lage();if(z.ende)break;
+  if(z.a==='wand'||z.leiter){await aus('vor');await aus('sprint');await an('klettern');await bilder(s,3);continue}
+  await aus('klettern');
+  if(z.a){if(z.a==='lip')await tipp('sprung');await bilder(s,1);continue}
+  // Steht die Figur unten oder kommt sie nicht weiter, geht es zurück aufs letzte Dach.
+  if(z.tief||fest>24){zurueck++;fest=0;for(const q of [...gedrueckt])await aus(q);await g.zurueck();await bilder(s,2);continue}
+  if(z.boden&&z.quer>.06)await tipp('blick',1);
+  // Über dem Ziel nimmt man den Daumen weg, sonst trägt der Schwung über das Dach hinaus.
+  if(!z.boden&&z.fern<2.2){await aus('vor');await aus('sprint');await bilder(s,1);continue}
+  await an('sprint');await an('vor');steht=z.steht?steht+1:0;fest=z.steht?fest+1:Math.max(0,fest-2);
+  if(z.boden&&(z.kante||z.mauer||steht>6)){steht=0;await an('sprung');await bilder(s,9);await aus('sprung')}else await bilder(s,1)
+ }
+ for(const q of [...gedrueckt])await aus(q);
+ return {...z,zurueck,k}
+}
 await lauf('Geräte',{
+ async kantenlauf_mit_tasten(b){
+  const s=await b.seite({breite:320,hoehe:200}),g=await tastatur(s);g.zurueck=()=>s.keyboard.press('r');const r=await strecke(s,g,0);
+  gleich([r.ende,r.m,r.i],[true,'result60',7],'im Ziel '+JSON.stringify(r));return (r.ms/1000).toFixed(1)+' s, '+r.zurueck+' × zurück'
+ },
+ async kantenlauf_mit_fingern(b){
+  const s=await b.seite({breite:375,hoehe:667,touch:true});await wert(s,'mobile=true;start(0);roam=true;0');await bilder(s,3);
+  const g=await finger(s);g.zurueck=async()=>{await g.an('zurueck');await bilder(s,2);await g.aus('zurueck')};const r=await strecke(s,g,2);
+  gleich([r.ende,r.m,r.i],[true,'result60',8],'im Ziel '+JSON.stringify(r));return (r.ms/1000).toFixed(1)+' s, '+r.zurueck+' × zurück'
+ },
+ async kantenlauf_mit_controller(b){
+  const s=await b.seite({breite:320,hoehe:200,vorher:PAD}),g=await controller(s);g.zurueck=async()=>{await g.an('zurueck');await bilder(s,2);await g.aus('zurueck')};const r=await strecke(s,g,1);
+  gleich([r.ende,r.m,r.i],[true,'result60',8],'im Ziel '+JSON.stringify(r));return (r.ms/1000).toFixed(1)+' s, '+r.zurueck+' × zurück'
+ },
+ async zweiter_finger(b){
+  // Der linke Daumen hält den Stick. Pause, Karte und Anzeige müssen mit dem zweiten Finger trotzdem gehen, und nur einmal.
+  const s=await b.seite({breite:375,hoehe:667,touch:true});await wert(s,'mobile=true;start(0);roam=true;0');await bilder(s,3);
+  const c=await s.context().newCDPSession(s),ort=q=>s.evaluate(q=>{const r=document.querySelector(q).getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}},q),sende=(type,touchPoints)=>c.send('Input.dispatchTouchEvent',{type,touchPoints});
+  const halte={...await ort('#stick'),id:1},tippe=async(q,mit)=>{const o={...await ort(q),id:2};if(mit)await sende('touchStart',[halte]);await sende('touchStart',mit?[halte,o]:[o]);await sende('touchEnd',[o]);await s.waitForTimeout(60);const m=await wert(s,'mode');if(mit)await sende('touchEnd',[halte]).catch(()=>{});return m};
+  gleich(await tippe('#pauseAR',true),'pause','Pause mit gehaltenem Stick');await wert(s,'resume();0');await bilder(s,2);
+  gleich(await tippe('#pauseAR',false),'pause','Pause mit einem Finger');await wert(s,'resume();0');await bilder(s,2);
+  gleich(await tippe('#mapAR',true),'map','Karte mit gehaltenem Stick');await wert(s,'resume();begin60(0);yaw+=2;0');await bilder(s,2);
+  await tippe('#navAR',true);wahr(await wert(s,'cos(yaw-face(p,line60.marks[0]))>.999'),'Anzeige dreht den Blick');
+  // Nach längerem Halten lässt sich das Ende der Berührung nicht mehr abbrechen. Der Tipp zählt trotzdem, ein später Klick des Browsers nicht noch einmal.
+  await s.evaluate(()=>{const e=document.querySelector('#pauseAR'),r=e.getBoundingClientRect(),t=(id,target)=>new Touch({identifier:id,target,clientX:r.x+5,clientY:r.y+5});
+   e.dispatchEvent(new TouchEvent('touchend',{bubbles:true,cancelable:false,touches:[t(1,document.querySelector('#stick'))],changedTouches:[t(2,e)]}))});
+  gleich(await wert(s,'mode'),'pause','Pause nach langem Halten');await wert(s,'resume();0');await s.mouse.click(...Object.values(await ort('#pauseAR')));gleich(await wert(s,'mode'),'game','kein zweites Auslösen');
+  await s.waitForTimeout(550);await s.mouse.click(...Object.values(await ort('#pauseAR')));gleich(await wert(s,'mode'),'pause','danach wieder normal')
+ },
  async kantenschule_mit_tasten(b){
   const s=await b.seite({breite:320,hoehe:200});await wert(s,'start(0);roam=true;0');await bilder(s,3);
   const h=await schule(s,await tastatur(s));wahr(h.includes('Leertaste · Hochziehen')&&h.includes('C · Loslassen'),'Tasten im Hinweis '+h)

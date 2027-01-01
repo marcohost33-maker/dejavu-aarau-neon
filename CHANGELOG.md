@@ -2,6 +2,26 @@
 
 Die Form folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Die neuste Version steht zuoberst.
 
+## R60 · 2027-01-01 · Kantenlauf
+
+### Neu
+
+- **Kantenlauf:** sechs Linien über je sieben oder acht Dächer. Die Reihenfolge ist fest, der Weg frei. Die Uhr läuft ab der ersten Bewegung, es gibt Gold, Silber und Bronze und ein Echo der Bestzeit.
+- **Zurück aufs letzte Dach** mit **R** oder **Aktion**. Das kostet 2 Sekunden, der Lauf geht weiter.
+- **Eigene Linie:** Dächer der Reihe nach berühren, speichern und als kurzen Code weitergeben. Der Code enthält nur Orte im Spiel, keine Zeiten und keinen Namen.
+- **Blick zum nächsten Dach** mit **F**, dem rechten Stick oder einer Berührung der Anzeige. Das geht jetzt auch in der Kantenschule.
+- **Gerätetest → Bericht** fasst die Messungen als Text zum Kopieren zusammen, ohne Gerätenamen und ohne Standort. Das Spiel sendet nichts.
+- Die Spielstanddatei enthält jetzt auch Kantenschule, entdeckte Dächer, Zeiten im Kantenlauf und die eigene Linie. Beim Einlesen gewinnt die bessere Zeit. Ältere Dateien gelten weiter.
+
+### Behoben
+
+- **Telefon:** Solange ein Daumen den Stick hielt, reagierten Pause, Karte, Flug und die Anzeige nicht auf den zweiten Finger.
+
+### Geprüft
+
+- Sprungtraining im Dauerlauf: 300 Versuche mit Ergebnisfenster hinterlassen nach der Speicherbereinigung keine zusätzlichen Seitenteile. Der Zuwachs aus dem Langtest war Abfall, kein Leck.
+- Dachlinien, Zeitläufe, Dachtraining, Farbauftrag, Fassadenrunde und Höhenrunde rechnen wie in R58.
+
 ## R59.1 · 2027-01-01 · Auch schräg, spät und mit jedem Gerät
 
 ### Verbessert

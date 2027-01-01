@@ -1,6 +1,6 @@
 <h1 align="center">DÉJÀ VU · Aarau Neon</h1>
 
-<p align="center"><b><a href="DEJA_VU_Aarau_Neon_R59_1.html">⬇ HTML herunterladen</a></b> &nbsp;·&nbsp; Version R59.1 · Vorschau</p>
+<p align="center"><b><a href="DEJA_VU_Aarau_Neon_R60.html">⬇ HTML herunterladen</a></b> &nbsp;·&nbsp; Version R60 · Vorschau</p>
 <p align="center"><sub>Eine Datei · läuft offline · ohne Konto · sendet keine Daten</sub></p>
 
 <p align="center"><img src="docs/titel.webp" alt="Startmenü: Déjà Vu mit blauer Cap und Sprühdose am Bahnhofplatz, links die Auswahl Parcours, Rabenflug, Farbauftrag und Zeitlauf" width="860"></p>
@@ -9,9 +9,9 @@ Abend in Aarau, die Dächer leuchten. Du bist **Déjà Vu**, Writer mit blauer C
 
 ## Loslegen
 
-1. Lade die [Spieldatei](DEJA_VU_Aarau_Neon_R59_1.html) herunter (auf GitHub oben rechts: *Download raw file*) und öffne sie im Browser. Sie braucht **WebGL 2**.
-2. Tippe auf **Parcours starten** für die 15 Stationen am Bahnhof oder auf **Klettern & Dächer** für Kantenschule, Dachlinien und Training.
-3. Für den Anfang passt die **Kantenschule** mit sechs kurzen Übungen. Danach die Dachlinie **Gleiswind · Mit Hilfe**. Halte **V** oder **Klettern**, bis «Dachkante» erscheint, und zieh dich mit **Sprung** hoch. Der Pfeil oben zeigt den Weg zum ersten Kreis.
+1. Lade die [Spieldatei](DEJA_VU_Aarau_Neon_R60.html) herunter (auf GitHub oben rechts: *Download raw file*) und öffne sie im Browser. Sie braucht **WebGL 2**.
+2. Tippe auf **Parcours starten** für die 15 Stationen am Bahnhof oder auf **Klettern & Dächer** für Kantenschule, Kantenlauf, Dachlinien und Training.
+3. Für den Anfang passt die **Kantenschule** mit sechs kurzen Übungen. Danach der **Kantenlauf** mit dem Gartensprung oder die Dachlinie **Gleiswind · Mit Hilfe**. Halte **V** oder **Klettern**, bis «Dachkante» erscheint, und zieh dich mit **Sprung** hoch. Der Pfeil oben zeigt den Weg zum ersten Kreis.
 
 <p align="center"><img src="docs/klettern.webp" alt="Aufstieg an der Fassade: die Figur klettert zwischen türkisen Linien, die Anzeige nennt 11 Meter bis zum Dach" width="860"></p>
 
@@ -28,6 +28,28 @@ Reicht ein Sprung nicht ganz aufs Dach, greift Déjà Vu die Kante und zieht sic
 - **Dachbuch:** betretene Dächer bleiben auf der Karte mint eingefärbt
 
 Im Spielmodell sind damit 983 von 1001 Dächern zu Fuss erreichbar, vorher waren es 650. Wie das gemessen ist, steht unter [Kantengriff](pruefung/KANTENGRIFF.md).
+
+## Kantenlauf
+
+<p align="center"><img src="docs/kantenlauf.webp" alt="Sprung von Dach zu Dach im Kantenlauf: eine goldene Säule steht auf dem nächsten Dach, eine mintfarbene auf dem übernächsten, oben rechts läuft die Uhr" width="860"></p>
+
+Berühre sieben oder acht Dächer in ihrer Reihenfolge. Wie du hinkommst, entscheidest du: über die Kante, durch die Gasse oder über eine Leiter. Die goldene Säule zeigt das nächste Dach, die mintfarbene das übernächste. Die Uhr läuft ab deiner ersten Bewegung.
+
+| Linie | Dächer | Luftlinie | Gold | Silber | Bronze |
+|---|---:|---:|---:|---:|---:|
+| Gartensprung | 7 | 135 m | 21 s | 29 s | 44 s |
+| Garagenband | 8 | 106 m | 18 s | 24 s | 37 s |
+| Dachreihe | 8 | 140 m | 22 s | 30 s | 46 s |
+| Stufenhof | 8 | 136 m | 24 s | 33 s | 51 s |
+| Gassenwurf | 8 | 166 m | 34 s | 46 s | 71 s |
+| Nordlicht | 8 | 158 m | 25 s | 35 s | 53 s |
+
+- **Abgestürzt?** **R** oder **Aktion** stellt dich aufs letzte Dach zurück und kostet 2 Sekunden
+- **Blick zum Dach:** **F**, rechten Stick drücken oder die Anzeige oben links antippen
+- **Echo:** deine Bestzeit läuft auf Wunsch mit
+- **Eigene Linie:** lauf über die Dächer deiner Wahl und gib sie als kurzen Code weiter. Darin stehen nur Orte im Spiel
+
+Die Medaillenzeiten stammen von einem Testprogramm, das die Linien läuft, und sind noch nicht mit Menschen erprobt. Mehr dazu unter [Kantenlauf](pruefung/KANTENLAUF.md).
 
 ## Sechs Dachlinien
 
@@ -67,6 +89,7 @@ Im Spielmodell sind damit 983 von 1001 Dächern zu Fuss erreichbar, vorher waren
 | Tief, loslassen | C | B | Tief |
 | Blick zum Ziel | F | rechten Stick drücken | Kompass antippen |
 | Neustart, Kontrollpunkt | R | Y | Pause |
+| Letztes Dach im Kantenlauf | R oder G | Y oder Steuerkreuz | Aktion |
 | Sprühen, Skizzenbuch | E, T | X, RB | Spray, Stift |
 | Sticker | K | X → Sticker | Spray → Sticker |
 | Ausweichen, Drehung in der Luft | Q | LB | Schritt |
@@ -101,18 +124,18 @@ sha256sum --check SHA256SUMS.txt                                   # Linux, Git 
 ```
 
 ```powershell
-Get-FileHash DEJA_VU_Aarau_Neon_R59_1.html -Algorithm SHA256       # Windows
+Get-FileHash DEJA_VU_Aarau_Neon_R60.html -Algorithm SHA256       # Windows
 ```
 
 ## Aufbau des Repositorys
 
 | Ordner oder Datei | Inhalt |
 |---|---|
-| `DEJA_VU_Aarau_Neon_R59_1.html` | das fertige Spiel |
+| `DEJA_VU_Aarau_Neon_R60.html` | das fertige Spiel |
 | `app/` | Icons, Name und Versionsnummer |
 | `tests/` | Browsertests der fertigen Spieldatei |
 | `tools/pruefen.mjs` | prüft Sicherheitsrichtlinie, Netzadressen, Version, Prüfsumme und private Daten |
-| `pruefung/` | Messwerte der Dachlinien und des Kantengriffs |
+| `pruefung/` | Messwerte der Dachlinien, des Kantengriffs und des Kantenlaufs |
 
 ```sh
 node tools/pruefen.mjs
