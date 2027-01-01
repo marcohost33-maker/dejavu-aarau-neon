@@ -22,9 +22,23 @@ jobs:
           node tools/pruefen.mjs
           sha256sum --check --strict SHA256SUMS.txt
   browser:
-    name: Spiel in Chromium
+    name: Spiel in Chromium (${{ matrix.teil }})
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - teil: Geräte
+            dateien: geraete
+          - teil: Eingabe und Bild
+            dateien: eingabe bild
+          # Ohne Namen läuft alles, was oben nicht steht. Eine neue Testdatei ist damit von selbst dabei.
+          - teil: Übrige
+            dateien: ''
+    env:
+      EINZELN: geraete eingabe bild
+      DATEIEN: ${{ matrix.dateien }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
@@ -36,11 +50,18 @@ jobs:
           npm ci --ignore-scripts
           npx playwright install --only-shell chromium
       - name: Rauchtest
+        if: matrix.dateien == ''
         run: node --test --test-concurrency=1 --test-timeout=180000 tests/browser.test.mjs
       - name: Spieltests
         run: |
           export NEON_HTML="$(ls "$PWD"/DEJA_VU_Aarau_Neon_R*.html)"
-          for t in tests/spiel/*.test.mjs; do echo "== $t"; node "$t"; done
+          if [ -z "$DATEIEN" ]; then
+            for t in tests/spiel/*.test.mjs; do
+              n=$(basename "$t" .test.mjs)
+              case " $EINZELN " in *" $n "*) ;; *) DATEIEN="$DATEIEN $n" ;; esac
+            done
+          fi
+          for n in $DATEIEN; do echo "== $n"; node "tests/spiel/$n.test.mjs"; done
   andere:
     name: Spiel in Firefox und WebKit
     runs-on: ubuntu-24.04

@@ -2,6 +2,88 @@
 
 Die Form folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Die neuste Version steht zuoberst.
 
+## R61 · 2027-01-01 · Linie des Tages
+
+### Neu
+
+- **Linie des Tages** im Kantenlauf: jeden Tag eine andere Linie, für alle dieselbe, montags leicht, sonntags knifflig. 364 geprüfte Linien liegen in der Datei, das Datum des Geräts wählt aus. Nach 52 Wochen beginnt die Reihe von vorn.
+- **Kalender** mit der laufenden Woche und den drei davor. Verpasste Tage bleiben so lange offen. Es gibt keine Serien und keine Erinnerungen.
+- **Ergebnis teilen:** Datum, Zeit, Medaille und Code als Text. Auf dem Telefon öffnet sich das Teilen des Geräts, sonst wird kopiert. Das Spiel sendet nichts von selbst.
+- **Code eingeben → Laufen:** Eine geteilte Linie lässt sich laufen, ohne dass sie die eigene ersetzt. Der ganze geteilte Text darf ins Feld.
+- Im Kalender folgen Pfeiltasten und Steuerkreuz den Tagen und Wochen.
+- Die Spielstanddatei enthält auch die Zeiten der letzten 35 gelaufenen Tage. Ältere Dateien gelten weiter.
+
+### Behoben
+
+- **Zwei offene Tabs:** Ein älterer Tab überschreibt beim Weiterspielen keine Bestzeiten, Dächer und Übungen mehr, die inzwischen in einem anderen dazugekommen sind.
+
+### Geprüft
+
+- Alle 364 Linien laufen in Chromium, Firefox und WebKit ohne Sturz und auf die Millisekunde gleich.
+- Dachlinien, Zeitläufe, Dachtraining, Farbauftrag, Fassadenrunde und Höhenrunde rechnen wie in R58.
+
+## R60 · 2027-01-01 · Kantenlauf
+
+### Neu
+
+- **Kantenlauf:** sechs Linien über je sieben oder acht Dächer. Die Reihenfolge ist fest, der Weg frei. Die Uhr läuft ab der ersten Bewegung, es gibt Gold, Silber und Bronze und ein Echo der Bestzeit.
+- **Zurück aufs letzte Dach** mit **R** oder **Aktion**. Das kostet 2 Sekunden, der Lauf geht weiter.
+- **Eigene Linie:** Dächer der Reihe nach berühren, speichern und als kurzen Code weitergeben. Der Code enthält nur Orte im Spiel, keine Zeiten und keinen Namen.
+- **Blick zum nächsten Dach** mit **F**, dem rechten Stick oder einer Berührung der Anzeige. Das geht jetzt auch in der Kantenschule.
+- **Gerätetest → Bericht** fasst die Messungen als Text zum Kopieren zusammen, ohne Gerätenamen und ohne Standort. Das Spiel sendet nichts.
+- Die Spielstanddatei enthält jetzt auch Kantenschule, entdeckte Dächer, Zeiten im Kantenlauf und die eigene Linie. Beim Einlesen gewinnt die bessere Zeit. Ältere Dateien gelten weiter.
+
+### Behoben
+
+- **Telefon:** Solange ein Daumen den Stick hielt, reagierten Pause, Karte, Flug und die Anzeige nicht auf den zweiten Finger.
+
+### Geprüft
+
+- Sprungtraining im Dauerlauf: 300 Versuche mit Ergebnisfenster hinterlassen nach der Speicherbereinigung keine zusätzlichen Seitenteile. Der Zuwachs aus dem Langtest war Abfall, kein Leck.
+- Dachlinien, Zeitläufe, Dachtraining, Farbauftrag, Fassadenrunde und Höhenrunde rechnen wie in R58.
+
+## R59.1 · 2027-01-01 · Auch schräg, spät und mit jedem Gerät
+
+### Verbessert
+
+- **Schräger Anlauf:** Wer die Laufrichtung nach dem Griff hält, zieht sich hoch. Bisher hangelte Déjà Vu dann manchmal seitwärts davon.
+- **Unter dem Dachrand:** Liegt die Kante bis zu einer Armlänge seitlich hinter dem Kopf, greift er sie jetzt auch. Im Messlauf gelingen 796 statt 745 von 900 Sprüngen, keiner ist schlechter geworden.
+- **Controller:** Die Hinweise nennen die Tasten des Controllers, sobald einer benutzt wird. Xbox, PlayStation und Nintendo haben eigene Zeichen. Bisher stand dort immer die Tastatur.
+- **Halten statt Hämmern:** An der Wand wiederholt gehaltener Sprung den Schub, ohne Taktbonus.
+
+### Behoben
+
+- Die Übung «Mit Anlauf» der Kantenschule stand an einem offenen Vordach. Wer spät absprang, lief darunter hindurch. Sie steht jetzt an einer geschlossenen Hauswand.
+- Auf dem Telefon nennen die Hinweise beim Hängen die Knöpfe so, wie sie angeschrieben sind: «Hoch» und «Lösen».
+
+## R59 · 2027-01-01 · Jede Dachkante ist ein Griff
+
+Diese Ausgabe enthält auch alles, was seit R41.3 in den nicht veröffentlichten Ständen R42 bis R58 dazukam.
+
+### Neu
+
+- **Kantengriff:** Reicht ein Sprung nicht ganz aufs Dach, greift Déjà Vu die Kante. Mit Griffhilfe geschieht das von selbst, sobald du vorwärts drückst, sonst mit **V** oder **Klettern**. Er hangelt dem Dachrand entlang und um Hausecken, zieht sich hoch, lässt los oder stösst sich ab, auf Wunsch schräg.
+- **Ablassen:** An einer freien Dachkante hängt dich **V** über den Rand.
+- **Übergang:** Von der Leiter oben seitlich auf die Dachkante und von der Kante wieder an eine Leiter.
+- **Kantenschule** mit sechs Übungen an festen Orten in der Stadt. Der Fortschritt bleibt gespeichert.
+- **185 neue Aufstiege** an Häusern, die bisher kaum oder gar nicht erreichbar waren.
+- **Griffrhythmus:** Ein Schub im richtigen Moment nach dem letzten trägt weiter, bis zu dreimal gesteigert.
+- **Dachbuch:** Betretene Dächer sind auf der Karte mint eingefärbt und bleiben gespeichert.
+- Ist eine Kante zu hoch, nennt das Spiel den nächsten Aufstieg mit Entfernung und Richtung.
+- Aus R42 bis R58: Fassaden mit Leitern, Rohren, Simsen und Balkonen, Hangeln am Balkon, Fassadenrunde, Höhenrunde und Sprungtraining mit 18 Sprüngen, auch mit Anlauf.
+
+### Behoben
+
+- Wer gegen eine steile Böschung sprang, tauchte ins Gelände ein und erschien danach bis zu 4,7 m weiter oben.
+- In einzelnen Lücken des Gebäudeplans blieb Déjà Vu stecken.
+- Fehlt WebGL 2, nennt die Meldung wieder den Grund. Seit einem der Zwischenstände stand dort nur «3D-Start fehlgeschlagen».
+- In den Dachlinien sagt die Aktionszeile beim Aufstieg wieder, wann der Sprung wirkt.
+- Ein zu früher Schub an der Wand ging stillschweigend verloren. Jetzt folgt er, sobald die Hände frei sind.
+
+### Unverändert
+
+- Dachlinien, Zeitläufe, Dachtraining, Farbauftrag, Fassadenrunde und Höhenrunde verwenden weder Kantengriff noch neue Aufstiege. 28 Läufe mit gleichen Zufallseingaben ergaben in R58 und R59 in jedem Schritt dieselbe Bewegung.
+
 ## R41.3 · 2026-12-31 · Déjà Vu bleibt nirgends mehr stecken
 
 ### Behoben

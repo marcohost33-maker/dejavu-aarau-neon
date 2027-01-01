@@ -22,6 +22,14 @@ await lauf('Leistung',{
   gleich(r.lage.fest,true,'festes Teil');gleich(r.lage.ist,r.lage.soll,'Lage des Werks');gleich(r.fern,0,'sichtbare Leute ohne Bewegung');
   wahr(r.n>100,'Zählung greift '+r.n);wahr(r.n<950,'Matrizen je Bild '+r.n);return r.n+' Matrizen je Bild'
  },
+ /** Jeder Versuch baut ein Ergebnisfenster neu. Das gibt viel Abfall, aber nach der Bereinigung darf nichts hängen bleiben. */
+ async abfall_statt_leck(b){
+  const s=await b.seite({breite:320,hoehe:200}),c=await s.context().newCDPSession(s);await c.send('Performance.enable');await c.send('HeapProfiler.enable');
+  const stand=async()=>{await c.send('HeapProfiler.collectGarbage');const m=Object.fromEntries((await c.send('Performance.getMetrics')).metrics.map(x=>[x.name,x.value]));return [m.Nodes,m.JSEventListeners]};
+  const runde=n=>s.evaluate(n=>pruef(`(()=>{for(let k=0;k<${n};k++){trainD(k%2,0,true,null,true);const t=trail39;p.vy=0;resultD(t,false,true);menu60(false);begin60(k%6);line60.times=line60.marks.map((m,j)=>(j+1)*1000);line60.skip=true;finish60()}home()})()`),n);
+  await runde(6);const vor=await stand();for(let k=0;k<12;k++)await runde(25);const nach=await stand();
+  wahr(nach[0]-vor[0]<150,'Knoten '+vor[0]+' → '+nach[0]);wahr(nach[1]-vor[1]<30,'Hörer '+vor[1]+' → '+nach[1]);return '300 Versuche · Knoten '+vor[0]+' → '+nach[0]+' · Hörer '+vor[1]+' → '+nach[1]
+ },
  async dauerlauf(b){
   // Spielminuten im Zeitraffer. Nach dem Anlauf darf nichts mehr wachsen: Speicher, Texturen, Elemente, Ereignisempfänger.
   const s=await b.seite({breite:240,hoehe:136}),c=await s.context().newCDPSession(s);

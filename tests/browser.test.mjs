@@ -40,7 +40,8 @@ test('Dachlauf: Menü, sechs Linien frei und mit Hilfe, Start und Aufstieg an de
     await seite.click('#sheet [data-route][data-mode="0"]'); assert.equal(await zustand(seite), 'game');
     await seite.evaluate(() => bild(3)); assert.equal(await seite.isVisible('#navAR'), true);
     const meter = async () => Number.parseInt(await seite.textContent('#subAR'), 10), vorher = await meter();
-    await seite.keyboard.down('v'); await seite.evaluate(() => bild(12)); await seite.keyboard.up('v');
+    // Nach 12 Bildern wäre die Figur schon an der Dachkante. Dort steht keine Meterzahl mehr.
+    await seite.keyboard.down('v'); await seite.evaluate(() => bild(8)); await seite.keyboard.up('v');
     const nachher = await meter();
     assert.ok(vorher > 2 && nachher < vorher, `Aufstieg: vorher ${vorher} m, nachher ${nachher} m bis zum Dach`);
   });
